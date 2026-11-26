@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ষষ্ঠ শ্রেণি — বিজ্ঞান: ১০ম অধ্যায় (গতি সংক্রান্ত গাণিতিক প্রশ্নাবলি) | radid.cyou</title>
+  <meta name="title" content="ষষ্ঠ শ্রেণি — বিজ্ঞান: ১০ম অধ্যায় (গতি সংক্রান্ত গাণিতিক প্রশ্নাবলি) | radid.cyou" />
+  <meta name="description" content="ষষ্ঠ শ্রেণির বিজ্ঞান ১০ম অধ্যায় (গতি): দূরত্ব, সরণ, বেগ, ত্বরণ ও বেগ হ্রাসের হার সংক্রান্ত ১৫টি গুরুত্বপূর্ণ গাণিতিক সমস্যাবলি।" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0a0e17" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; object-src 'none'; base-uri 'self';" />
+  <link rel="canonical" href="https://radid.cyou/chapter10/" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+
+  <!-- Google Fonts: Noto Sans Bengali & Fira Code (Authentic Bengali Typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ডার্ক সাইবারনেটিক থিম ভেরিয়েবল */
+    :root {
+      --bg-dark: #0a0e17;
+      --card-bg: rgba(18, 24, 38, 0.95);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-cyan: #06b6d4;
+      --accent-amber: #f59e0b;
+      --accent-emerald: #10b981;
+      --accent-purple: #a855f7;
+      --grid-line: rgba(255, 255, 255, 0.03);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Bengali', 'SolaimanLipi', 'Kalpurush', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+      padding: 24px 16px 80px 16px;
+    }
+
+    /* ব্যাকগ্রাউন্ড অ্যাম্বিয়েন্ট গ্লো ও দাগকাটা গ্রিড */
+    .ambient-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: 
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.04) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient-grid {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-image: 
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* শীর্ষ হেডার কার্ড */
+    .header-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.28));
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fbbf24;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      align-self: flex-start;
+      letter-spacing: 0.2px;
+    }
+
+    .page-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.35;
+      letter-spacing: -0.3px;
+    }
+
+    .page-title span {
+      background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .meta-pill.highlight {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    /* রিয়েলটাইম সার্চ বার */
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 12px 16px 12px 42px;
+      color: #ffffff;
+      font-size: 14.5px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.2);
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .search-input::placeholder {
+      color: #64748b;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      font-size: 16px;
+      pointer-events: none;
+    }
+
+    /* সেকশন কার্ড */
+    .section-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sec-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* হাইলাইট চিপ */
+    .cq-highlight-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(217, 119, 6, 0.3));
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fbbf24;
+      padding: 3px 12px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.2px;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.15);
+    }
+
+    /* প্রশ্ন কাউন্টার ব্যাজ */
+    .cq-counter-badge {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      letter-spacing: 0.3px;
+    }
+
+    /* প্রশ্নের বক্স */
+    .cq-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .cq-box:hover {
+      border-color: rgba(56, 189, 248, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .cq-header {
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cq-title {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stem-desc {
+      color: #e2e8f0;
+      line-height: 1.75;
+      font-size: 15.5px;
+    }
+
+    /* ফুটার */
+    .footer {
+      margin-top: 40px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer a {
+      color: var(--accent-blue);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* প্রিন্ট স্টাইল */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 11pt !important;
+        padding: 0 !important;
+      }
+
+      .ambient-bg, .ambient-grid, .search-box {
+        display: none !important;
+      }
+
+      .header-card, .cq-box {
+        background: none !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        color: #000 !important;
+        page-break-inside: avoid;
+        margin-bottom: 12px !important;
+      }
+
+      .page-title, .sec-title, .cq-title {
+        color: #000 !important;
+      }
+
+      .stem-desc {
+        color: #111 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- দাগ কাটা Developer Grid & Ambient Glow ব্যাকগ্রাউন্ড -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <main class="container">
+
+    <!-- শীর্ষ হেডার -->
+    <header class="header-card">
+      <div class="header-badge">🔬 ষষ্ঠ শ্রেণি — বিজ্ঞান: ১০ম অধ্যায় (গতি)</div>
+      <h1 class="page-title">গতি: <span>গাণিতিক সমস্যাবলি</span></h1>
+      
+      <div class="meta-pills">
+        <span class="meta-pill">শ্রেণি: ষষ্ঠ</span>
+        <span class="meta-pill">বিষয়: বিজ্ঞান (১০ম অধ্যায়)</span>
+        <span class="meta-pill highlight">✨ মোট ১৫টি গাণিতিক প্রশ্ন</span>
+        <span class="meta-pill">দূরত্ব, সরণ, বেগ ও ত্বরণ</span>
+        <span class="meta-pill">NCTB কারিকুলাম ২০২৬</span>
+      </div>
+
+      <!-- কুইক সার্চ ইনপুট -->
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" class="search-input" placeholder="যেকোনো প্রশ্ন বা বিষয় খুঁজুন (যেমন: সাইকেল, ত্বরণ, ট্রেন, বৃত্তাকার, সরণ)..." oninput="handleSearch(this.value)">
+      </div>
+    </header>
+
+    <!-- ==================== গাণিতিক প্রশ্নাবলি সেকশন ==================== -->
+    <section id="sec-questions" class="section-wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          📝 গাণিতিক প্রশ্নাবলি
+          <span class="cq-highlight-chip">মোট ১৫টি</span>
+        </h2>
+      </div>
+
+      <!-- ১ নং প্রশ্ন -->
+      <article class="cq-box math-card" id="q-1" data-search="১ একটি সাইকেল আরোহী সোজা উত্তর দিকে ১০ সেকেন্ডে ৫০ মিটার দূরত্ব অতিক্রম করে। তার বেগ কত?">
+        <div class="cq-header">
+          <div class="cq-title">১ নং প্রশ্ন</div>
+          <span class="cq-counter-badge">প্রশ্ন ১ / ১৫</span>
+        </div>
+        <p class="stem-desc">
+          একটি সাইকেল আরোহী সোজা উত্তর দিকে ১০ সেকেন্ডে ৫০ মিটার দূরত্ব অতিক্রম করে। তার বেগ কত?
+        </p>
+      </article>
+      <!-- ২ নং প্রশ্ন -->
+      <article class="cq-box math-card" id="q-2" data-search="২ সজীব বাড়ি থেকে সোজা রাস্তায় হেঁটে ৪ মিনিটে ৪৮০ মিটার দূরের স্কুলে পৌঁছাল। তার বেগ মিটার/সেকেন্ড এককে নির্ণয় করো।">
+        <div class="cq-header">
+          <div class="cq-title">২ নং প্রশ্ন</div>
+          <span class="cq-counter-badge">প্রশ্ন ২ / ১৫</span>
+        </div>
+        <p class="stem-desc">
+          সজীব বাড়ি থেকে সোজা রাস্তায় হেঁটে ৪ মিনিটে ৪৮০ মিটার দূরের স্কুলে পৌঁছাল। তার বেগ মিটার/সেকেন্ড এককে নির্ণয় করো।
+        </p>
+      </article>
+      <!-- ৩ নং প্রশ্ন -->
+      <article class="cq-box math-card" id="q-3" data-search="৩ একটি দূরপাল্লার বাস সোজা মহাসড়কে ৩ ঘণ্টায় ১৮০ কিলোমিটার পথ অতিক্রম করল। বাসটির বেগ কিলোমিটার/ঘণ্টা এককে কত?">
+        <div class="cq-header">
+          <div class="cq-title">৩ নং প্রশ্ন</div>
+          <span class="cq-counter-badge">প্রশ্ন ৩ / ১৫</span>
+        </div>
+        <p class="stem-desc">
+          একটি দূরপাল্লার বাস সোজা মহাসড়কে ৩ ঘণ্টায় ১৮০ কিলোমিটার পথ অতিক্রম করল। বাসটির বেগ কিলোমিটার/ঘণ্টা এককে কত?
+        </p>
+      </article>
+      <!-- ৪ নং প্রশ্ন -->
+      <article class="cq-box math-card" id="q-4" data-search="৪ একটি গাড়ি ২০ মিটার/সেকেন্ড সুষম বেগে চলছে। গাড়িটি ২৫ সেকেন্ডে কত দূরত্ব অতিক্রম করবে?">
+        <div class="cq-header">
+          <div class="cq-title">৪ নং প্রশ্ন</div>
+          <span class="cq-counter-badge">প্রশ্ন ৪ / ১৫</span>
+        </div>
+        <p class="stem-desc">
+          একটি গাড়ি ২০ মিটার/সেকেন্ড সুষম বেগে চলছে। গাড়িটি ২৫ সেকেন্ডে কত দূরত্ব অতিক্রম করবে?
+        </p>
+      </article>
+      <!-- ৫ নং প্রশ্ন -->
+      <article class="cq-box math-card" id="q-5" data-search="৫ একটি খেলনা গাড়ি মেঝে দিয়ে ২.৫ মিটার/সেকেন্ড বেগে গড়িয়ে দেওয়া হলো। ১২ সেকেন্ড পর গাড়িটি কত দূর গিয়ে পৌঁছাবে?">
+        <div class="cq-header">
+          <div class="cq-title">৫ নং প্রশ্ন</div>
+          <span class="cq-counter-badge">প্রশ্ন ৫ / ১৫</span>
+        </div>
+        <p class="stem-desc">
+          একটি খেলনা গাড়ি মেঝে দিয়ে ২.৫ মিটার/সেকেন্ড বেগে গড়িয়ে দেওয়া হলো। ১২ সেকেন্ড পর গাড়িটি কত দূর গিয়ে পৌঁছাবে?
+        </p>
+      </article>
+      <!-- ৬ নং প্রশ্ন -->
+      <article class="cq-box math-card" id="q-6" data-search="৬ একজন শিক্ষার্থী তার বাড়ি থেকে সোজা পূর্ব দিকে ৪০ মিটার যাওয়ার পর সেখান থেকে উল্টো ঘুরে পশ্চিম দিকে ১৫ মিটার ফিরে এল। শিক্ষার্থীর অতিক্রান্ত (ক) মোট দূরত্ব এবং (খ) সরণ কত?">
+        <div class="cq-header">
+          <div class="cq-title">৬ নং প্রশ্ন</div>
+          <span class="cq-counter-badge">প্রশ্ন ৬ / ১৫</span>
+        </div>
+        <p class="stem-desc">
+          একজন শিক্ষার্থী তার বাড়ি থেকে সোজা পূর্ব দিকে ৪০ মিটার যাওয়ার পর সেখান থেকে উল্টো ঘুরে পশ্চিম দিকে ১৫ মিটার ফিরে এল। শিক্ষার্থীর অতিক্রান্ত (ক) মোট দূরত্ব এবং (খ) সরণ কত?
+        </p>
+      </article>
+      <!-- ৭ নং প্রশ্ন -->
+      <article class="cq-box math-card" id="q-7" data-search="৭ একটি ট্রেনের বেগ ১৫ মিটার/সেকেন্ড। ট্রেনটির ৪৫০ মিটার পথ অতিক্রম করতে কত সময় লাগবে?">
+        <div class="cq-header">
+          <div class="cq-title">৭ নং প্রশ্ন</div>
+          <span class="cq-counter-badge">প্রশ্ন ৭ / ১৫</span>
+        </div>
+        <p class="stem-desc">
+          একটি ট্রেনের বেগ ১৫ মিটার/সেকেন্ড। ট্রেনটির ৪৫০ মিটার পথ অতিক্রম করতে কত সময় লাগবে?
+        </p>
+      </article>
+      <!-- ৮ নং প্রশ্ন -->
+      <article class="cq-box math-card" id="q-8" data-search="৮ নাফিস ৫ মিটার/সেকেন্ড বেগে সাইকেল চালিয়ে বাড়ি থেকে ১ কিলোমিটার (১০০০ মিটার) দূরের বাজারে যেতে চায়। বাজারে পৌঁছাতে তার কত মিনিট সময় লাগবে?">
+        <div class="cq-header">
+          <div class="cq-title">৮ নং প্রশ্ন</div>
+          <span class="cq-counter-badge">প্রশ্ন ৮ / ১৫</span>
+        </div>
+        <p class="stem-desc">
+          নাফিস ৫ মিটার/সেকেন্ড বেগে সাইকেল চালিয়ে বাড়ি থেকে ১ কিলোমিটার (১০০০ মিটার) দূরের বাজারে যেতে চায়। বাজারে পৌঁছাতে তার কত মিনিট সময় লাগবে?
+        </p>
+      </article>
+      <!-- ৯ নং প্রশ্ন -->
+      <article class="cq-box math-card" id="q-9" data-search="৯ একটি স্থির মোটরসাইকেল চলা শুরু করে ৬ সেকেন্ড পর তার বেগ বেড়ে ১৮ মিটার/সেকেন্ড হলো। মোটরসাইকেলটির ত্বরণ কত?">
+        <div class="cq-header">
+          <div class="cq-title">৯ নং প্রশ্ন</div>
+          <span class="cq-counter-badge">প্রশ্ন ৯ / ১৫</span>
+        </div>
+        <p class="stem-desc">
+          একটি স্থির মোটরসাইকেল চলা শুরু করে ৬ সেকেন্ড পর তার বেগ বেড়ে ১৮ মিটার/সেকেন্ড হলো। মোটরসাইকেলটির ত্বরণ কত?
+        </p>
+      </article>
+      <!-- ১০ নং প্রশ্ন -->
+      <article class="cq-box math-card" id="q-10" data-search="১০ একটি গাড়ি ১০ মিটার/সেকেন্ড বেগে চলছিল। চালক এক্সিলারেটর চাপায় ৫ সেকেন্ড পর বেগ বেড়ে ২৫ মিটার/সেকেন্ড হলো। গাড়িটির ত্বরণ নির্ণয় করো।">
+        <div class="cq-header">
+          <div class="cq-title">১০ নং প্রশ্ন</div>
+          <span class="cq-counter-badge">প্রশ্ন ১০ / ১৫</span>
+        </div>
+        <p class="stem-desc">
+          একটি গাড়ি ১০ মিটার/সেকেন্ড বেগে চলছিল। চালক এক্সিলারেটর চাপায় ৫ সেকেন্ড পর বেগ বেড়ে ২৫ মিটার/সেকেন্ড হলো। গাড়িটির ত্বরণ নির্ণয় করো।
+        </p>
+      </article>
+      <!-- ১১ নং প্রশ্ন -->
+      <article class="cq-box math-card" id="q-11" data-search="১১ একটি সাইকেলের বেগ প্রতি সেকেন্ডে ২ মিটার/সেকেন্ড হারে বৃদ্ধি পায়। (ক) সাইকেলটির ত্বরণ কত? (খ) ৪ সেকেন্ড পর সাইকেলটির বেগ কত বৃদ্ধি পাবে?">
+        <div class="cq-header">
+          <div class="cq-title">১১ নং প্রশ্ন</div>
+          <span class="cq-counter-badge">প্রশ্ন ১১ / ১৫</span>
+        </div>
+        <p class="stem-desc">
+          একটি সাইকেলের বেগ প্রতি সেকেন্ডে ২ মিটার/সেকেন্ড হারে বৃদ্ধি পায়। (ক) সাইকেলটির ত্বরণ কত? (খ) ৪ সেকেন্ড পর সাইকেলটির বেগ কত বৃদ্ধি পাবে?
+        </p>
+      </article>
+      <!-- ১২ নং প্রশ্ন -->
+      <article class="cq-box math-card" id="q-12" data-search="১২ ৩০ মিটার/সেকেন্ড বেগে চলন্ত একটি বাসের চালক ব্রেক চেপে ৬ সেকেন্ডে বাসটিকে সম্পূর্ণ থামিয়ে দিলেন। বাসটির প্রতি সেকেন্ডে বেগ হ্রাসের হার কত?">
+        <div class="cq-header">
+          <div class="cq-title">১২ নং প্রশ্ন</div>
+          <span class="cq-counter-badge">প্রশ্ন ১২ / ১৫</span>
+        </div>
+        <p class="stem-desc">
+          ৩০ মিটার/সেকেন্ড বেগে চলন্ত একটি বাসের চালক ব্রেক চেপে ৬ সেকেন্ডে বাসটিকে সম্পূর্ণ থামিয়ে দিলেন। বাসটির প্রতি সেকেন্ডে বেগ হ্রাসের হার কত?
+        </p>
+      </article>
+      <!-- ১৩ নং প্রশ্ন -->
+      <article class="cq-box math-card" id="q-13" data-search="১৩ একটি ট্রেনের বেগ ২০ মিটার/সেকেন্ড থেকে ব্রেক করার কারণে ৪ সেকেন্ডে কমে গিয়ে ৮ মিটার/সেকেন্ডে নেমে এলো। ট্রেনটির বেগ হ্রাসের হার নির্ণয় করো।">
+        <div class="cq-header">
+          <div class="cq-title">১৩ নং প্রশ্ন</div>
+          <span class="cq-counter-badge">প্রশ্ন ১৩ / ১৫</span>
+        </div>
+        <p class="stem-desc">
+          একটি ট্রেনের বেগ ২০ মিটার/সেকেন্ড থেকে ব্রেক করার কারণে ৪ সেকেন্ডে কমে গিয়ে ৮ মিটার/সেকেন্ডে নেমে এলো। ট্রেনটির বেগ হ্রাসের হার নির্ণয় করো।
+        </p>
+      </article>
+      <!-- ১৪ নং প্রশ্ন -->
+      <article class="cq-box math-card" id="q-14" data-search="১৪ একটি গাড়ি প্রথম ২ ঘণ্টায় ৬০ কিমি এবং পরবর্তী ৩ ঘণ্টায় ৯০ কিমি পথ অতিক্রম করল। সম্পূর্ণ যাত্রায় গাড়িটির গড় দ্রুতি কত ছিল?">
+        <div class="cq-header">
+          <div class="cq-title">১৪ নং প্রশ্ন</div>
+          <span class="cq-counter-badge">প্রশ্ন ১৪ / ১৫</span>
+        </div>
+        <p class="stem-desc">
+          একটি গাড়ি প্রথম ২ ঘণ্টায় ৬০ কিমি এবং পরবর্তী ৩ ঘণ্টায় ৯০ কিমি পথ অতিক্রম করল। সম্পূর্ণ যাত্রায় গাড়িটির গড় দ্রুতি কত ছিল?
+        </p>
+      </article>
+      <!-- ১৫ নং প্রশ্ন -->
+      <article class="cq-box math-card" id="q-15" data-search="১৫ ১০০ মিটার পরিধির একটি বৃত্তাকার খেলার মাঠের চারপাশ দিয়ে একজন বালক দৌড়ে ২০ সেকেন্ডে ঠিক আগের জায়গায় ফিরে এলো। (ক) বালকটির অতিক্রান্ত দূরত্ব কত? (খ) বালকটির সরণ কত? (গ) বালকটির গড় বেগ কত?">
+        <div class="cq-header">
+          <div class="cq-title">১৫ নং প্রশ্ন</div>
+          <span class="cq-counter-badge">প্রশ্ন ১৫ / ১৫</span>
+        </div>
+        <p class="stem-desc">
+          ১০০ মিটার পরিধির একটি বৃত্তাকার খেলার মাঠের চারপাশ দিয়ে একজন বালক দৌড়ে ২০ সেকেন্ডে ঠিক আগের জায়গায় ফিরে এলো। (ক) বালকটির অতিক্রান্ত দূরত্ব কত? (খ) বালকটির সরণ কত? (গ) বালকটির গড় বেগ কত?
+        </p>
+      </article>
+
+    </section>
+
+    <!-- ফুটার -->
+    <footer class="footer">
+      <p>ষষ্ঠ শ্রেণি — বিজ্ঞান: ১০ম অধ্যায় (গতি) | NCTB প্রমিত কারিকুলাম</p>
+      <p>© ২০২৬ <a href="https://radid.cyou/">radid.cyou</a> • সর্বস্বত্ব সংরক্ষিত</p>
+      <p><a href="#top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">⬆️ পেজের শীর্ষে যান</a></p>
+    </footer>
+
+  </main>
+
+  <script>
+    // রিয়েলটাইম লাইভ সার্চ
+    function handleSearch(query) {
+      query = query.trim().toLowerCase();
+      const allCards = document.querySelectorAll('[data-search]');
+      
+      if (!query) {
+        allCards.forEach(c => c.style.display = '');
+        return;
+      }
+
+      allCards.forEach(c => {
+        const text = c.getAttribute('data-search').toLowerCase();
+        if (text.includes(query)) {
+          c.style.display = '';
+        } else {
+          c.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
