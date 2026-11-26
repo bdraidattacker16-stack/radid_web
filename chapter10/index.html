@@ -158,44 +158,6 @@
       font-weight: 600;
     }
 
-    /* রিয়েলটাইম সার্চ বার */
-    .search-box {
-      position: relative;
-      width: 100%;
-    }
-
-    .search-input {
-      width: 100%;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 12px 16px 12px 42px;
-      color: #ffffff;
-      font-size: 14.5px;
-      outline: none;
-      transition: all 0.2s ease;
-    }
-
-    .search-input:focus {
-      border-color: var(--accent-blue);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.2);
-      background: rgba(0, 0, 0, 0.5);
-    }
-
-    .search-input::placeholder {
-      color: #64748b;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #64748b;
-      font-size: 16px;
-      pointer-events: none;
-    }
-
     /* সেকশন কার্ড */
     .section-wrap {
       display: flex;
@@ -324,7 +286,7 @@
         padding: 0 !important;
       }
 
-      .ambient-bg, .ambient-grid, .search-box {
+      .ambient-bg, .ambient-grid {
         display: none !important;
       }
 
@@ -366,12 +328,6 @@
         <span class="meta-pill highlight">✨ মোট ১৫টি গাণিতিক প্রশ্ন</span>
         <span class="meta-pill">দূরত্ব, সরণ, বেগ ও ত্বরণ</span>
         <span class="meta-pill">NCTB কারিকুলাম ২০২৬</span>
-      </div>
-
-      <!-- কুইক সার্চ ইনপুট -->
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="search-input" class="search-input" placeholder="যেকোনো প্রশ্ন বা বিষয় খুঁজুন (যেমন: সাইকেল, ত্বরণ, ট্রেন, বৃত্তাকার, সরণ)..." oninput="handleSearch(this.value)">
       </div>
     </header>
 
@@ -545,27 +501,5 @@
     </footer>
 
   </main>
-
-  <script>
-    // রিয়েলটাইম লাইভ সার্চ
-    function handleSearch(query) {
-      query = query.trim().toLowerCase();
-      const allCards = document.querySelectorAll('[data-search]');
-      
-      if (!query) {
-        allCards.forEach(c => c.style.display = '');
-        return;
-      }
-
-      allCards.forEach(c => {
-        const text = c.getAttribute('data-search').toLowerCase();
-        if (text.includes(query)) {
-          c.style.display = '';
-        } else {
-          c.style.display = 'none';
-        }
-      });
-    }
-  </script>
 </body>
 </html>
