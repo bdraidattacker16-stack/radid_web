@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>রাইদাহ — অনলাইন লাইভ এক্সাম পোর্টাল | radid.cyou</title>
+  <meta name="title" content="রাইদাহ — অনলাইন লাইভ এক্সাম পোর্টাল | radid.cyou" />
+  <meta name="description" content="রাইদাহ (Raidah) অনলাইন লাইভ মূল্যায়ন ও পরীক্ষা পোর্টাল — ডিভাইস ক্যাশ সেভ, লাইভ টাইমার, স্বয়ংক্রিয় ফলাফল ও উত্তর পর্যালোচনা।" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0a0e17" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; object-src 'none'; base-uri 'self';" />
+  <link rel="canonical" href="https://radid.cyou/raidah/" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+
+  <!-- Google Fonts: Noto Sans Bengali & Fira Code (Strictly Authentic Bengali Typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ডার্ক সাইবারনেটিক থিম ভেরিয়েবল */
+    :root {
+      --bg-dark: #0a0e17;
+      --card-bg: rgba(18, 24, 38, 0.95);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-cyan: #06b6d4;
+      --accent-amber: #f59e0b;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --accent-purple: #a855f7;
+      --grid-line: rgba(255, 255, 255, 0.03);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Bengali', 'SolaimanLipi', 'Kalpurush', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+      padding: 20px 16px 80px 16px;
+    }
+
+    /* অ্যাম্বিয়েন্ট গ্লো ও ব্যাকগ্রাউন্ড গ্রিড */
+    .ambient-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: 
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.04) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient-grid {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-image: 
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* শীর্ষ হেডার কার্ড */
+    .header-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(168, 85, 247, 0.22));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #38bdf8;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 9999px;
+      letter-spacing: 0.2px;
+    }
+
+    .page-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.35;
+      letter-spacing: -0.3px;
+    }
+
+    .page-title span {
+      background: linear-gradient(135deg, #38bdf8 0%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .meta-pill.highlight {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+      font-weight: 700;
+    }
+
+    /* স্টিকি এক্সাম বার (পরীক্ষা চলাকালীন) */
+    .sticky-exam-bar {
+      position: sticky;
+      top: 14px;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 12px 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .timer-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .timer-clock {
+      font-family: 'Fira Code', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 10px;
+      border-radius: 8px;
+      letter-spacing: 1px;
+    }
+
+    .timer-clock.warning {
+      color: #fbbf24;
+      border-color: #fbbf24;
+      background: rgba(245, 158, 11, 0.15);
+    }
+
+    .timer-clock.danger {
+      color: #f43f5e;
+      border-color: #f43f5e;
+      background: rgba(244, 63, 94, 0.15);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    .progress-info {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* প্রশ্ন নেভিগেশন গ্রিড */
+    .palette-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .palette-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+      gap: 8px;
+    }
+
+    .palette-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 8px 4px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .palette-btn.answered {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--accent-emerald);
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    /* প্রশ্ন কার্ড */
+    .q-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    .q-card:hover {
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .q-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    .q-num {
+      color: var(--accent-blue);
+      margin-right: 4px;
+    }
+
+    .q-badge {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .opts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14.5px;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .opt-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .opt-btn.selected {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.15);
+    }
+
+    .opt-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .opt-btn.selected .opt-circle {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue);
+    }
+
+    .opt-btn.selected .opt-circle::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #0f172a;
+    }
+
+    /* ফলাফল রিভিউ কার্ড স্টাইল */
+    .opt-btn.review-correct {
+      background: rgba(16, 185, 129, 0.18) !important;
+      border-color: var(--accent-emerald) !important;
+      color: #ffffff !important;
+      font-weight: 700;
+    }
+
+    .opt-btn.review-wrong {
+      background: rgba(244, 63, 94, 0.18) !important;
+      border-color: var(--accent-rose) !important;
+      color: #ffffff !important;
+      text-decoration: line-through;
+    }
+
+    .explanation-box {
+      background: rgba(56, 189, 248, 0.05);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-top: 6px;
+    }
+
+    .exp-title {
+      font-weight: 700;
+      color: var(--accent-blue);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* বাটনস */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-success:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* রেজাল্ট ব্যানার কার্ড */
+    .result-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(56, 189, 248, 0.08) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .score-circle {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.15);
+      border: 3px solid var(--accent-emerald);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.25);
+    }
+
+    .score-num {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1;
+      font-family: 'Fira Code', monospace;
+    }
+
+    .score-total {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .stat-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .stat-chip.correct { color: #34d399; border-color: rgba(16, 185, 129, 0.3); }
+    .stat-chip.wrong { color: #f43f5e; border-color: rgba(244, 63, 94, 0.3); }
+    .stat-chip.unanswered { color: #94a3b8; }
+
+    /* হিস্ট্রি কার্ড */
+    .history-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ফুটার */
+    .footer {
+      margin-top: 40px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer a {
+      color: var(--accent-blue);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* প্রিন্ট স্টাইল */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 11pt !important;
+        padding: 0 !important;
+      }
+
+      .ambient-bg, .ambient-grid, .sticky-exam-bar, .palette-box, .btn, .history-card {
+        display: none !important;
+      }
+
+      .header-card, .q-card, .result-banner {
+        background: none !important;
+        border: 1px solid #ccc !important;
+        color: #000 !important;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+      }
+
+      .q-title, .page-title {
+        color: #000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- অ্যাম্বিয়েন্ট ব্যাকগ্রাউন্ড -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <main class="container">
+
+    <!-- হেডার -->
+    <header class="header-card">
+      <div class="header-top">
+        <div class="header-badge">⚡ অনলাইন লাইভ এক্সাম প্ল্যাটফর্ম</div>
+        <div id="device-cache-pill" class="meta-pill" style="font-size: 12px; color: #34d399; border-color: rgba(52, 211, 153, 0.3);">
+          💾 ডিভাইস ক্যাশ সেভ সক্রিয়
+        </div>
+      </div>
+      <h1 class="page-title">লাইভ পরীক্ষা — <span>রাইদাহ (Raidah)</span></h1>
+      
+      <div class="meta-pills">
+        <span class="meta-pill">শ্রেণি: ষষ্ঠ / আদর্শ মূল্যায়ন</span>
+        <span class="meta-pill highlight">মোট প্রশ্ন: ২০টি</span>
+        <span class="meta-pill highlight">পূর্ণমান: ২০</span>
+        <span class="meta-pill">সময়: ২০ মিনিট</span>
+        <span class="meta-pill">নেগেটিভ মার্কিং: নেই</span>
+      </div>
+    </header>
+
+    <!-- ১. লবি / শুরু করার ভিউ (Lobby View) -->
+    <section id="view-lobby" style="display: flex; flex-direction: column; gap: 20px;">
+      <div class="q-card" style="text-align: center; padding: 36px 20px;">
+        <div style="font-size: 42px; margin-bottom: 12px;">📝</div>
+        <h2 style="font-size: 22px; color: #ffffff; margin-bottom: 8px;">তুমি কি পরীক্ষার জন্য প্রস্তুত?</h2>
+        <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto 24px; font-size: 15px;">
+          এই পরীক্ষায় মোট ২০টি বহু-নির্বাচনী প্রশ্ন রয়েছে। প্রতিটি প্রশ্নের মান ১। পরীক্ষা শুরু করলে লাইভ টাইমার চালু হবে এবং তোমার উত্তরগুলো স্বয়ংক্রিয়ভাবে ডিভাইসে সংরক্ষিত থাকবে।
+        </p>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary" onclick="startExam()" style="font-size: 16px; padding: 14px 32px;">
+            🚀 পরীক্ষা শুরু করুন
+          </button>
+        </div>
+      </div>
+
+      <!-- পূর্বের পরীক্ষার হিস্ট্রি কার্ড -->
+      <div class="history-card" id="history-container">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 style="font-size: 16px; color: #ffffff; font-weight: 700;">📊 পূর্বের পরীক্ষার রেকর্ড (ডিভাইস ক্যাশ):</h3>
+          <button type="button" onclick="clearHistory()" style="background: none; border: none; color: var(--accent-rose); font-size: 12.5px; cursor: pointer;">হিস্ট্রি মুছুন</button>
+        </div>
+        <div class="history-list" id="history-list">
+          <!-- JS দিয়ে লোড হবে -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ২. পরীক্ষা চলমান ভিউ (Exam Running View) -->
+    <section id="view-exam" style="display: none; flex-direction: column; gap: 20px;">
+      <!-- স্টিকি এক্সাম কন্ট্রোল বার -->
+      <div class="sticky-exam-bar">
+        <div class="timer-wrap">
+          <span class="timer-label">⏱️ অবশিষ্ট সময়:</span>
+          <span class="timer-clock" id="timer-display">২০:০০</span>
+        </div>
+        <div class="progress-info">
+          উত্তর সম্পন্ন: <span id="answered-count" style="color: var(--accent-blue); font-weight: 700;">০</span> / ২০
+        </div>
+        <button type="button" class="btn btn-success" onclick="confirmSubmit()" style="padding: 8px 18px; font-size: 14px;">
+          📤 পরীক্ষা জমা দিন
+        </button>
+      </div>
+
+      <!-- প্রশ্ন প্যালেট / নেভিগেশন গ্রিড -->
+      <div class="palette-box">
+        <div class="palette-title">
+          <span>🎯 প্রশ্ন তালিকা (দ্রুত জাম্প করুন):</span>
+          <span style="font-size: 12px; color: var(--text-muted); font-weight: normal;">সবুজ = উত্তর দেওয়া হয়েছে</span>
+        </div>
+        <div class="palette-grid" id="palette-grid">
+          <!-- JS দিয়ে লোড হবে -->
+        </div>
+      </div>
+
+      <!-- প্রশ্নাবলির কন্টেইনার -->
+      <div id="questions-container" style="display: flex; flex-direction: column; gap: 16px;">
+        <!-- JS দিয়ে প্রশ্ন রেন্ডার হবে -->
+      </div>
+
+      <!-- নিচের জমা দিন বোতাম -->
+      <div style="text-align: center; margin: 20px 0;">
+        <button type="button" class="btn btn-success" onclick="confirmSubmit()" style="font-size: 16px; padding: 14px 36px;">
+          ✅ পরীক্ষা সম্পন্ন ও জমা দিন
+        </button>
+      </div>
+    </section>
+
+    <!-- ৩. ফলাফল ও পর্যালোচনা ভিউ (Result & Review View) -->
+    <section id="view-result" style="display: none; flex-direction: column; gap: 24px;">
+      <!-- রেজাল্ট কার্ড -->
+      <div class="result-banner">
+        <div class="header-badge" style="background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.5); color: #34d399;">
+          🎉 মূল্যায়ন সমাপ্ত হয়েছে
+        </div>
+        <div class="score-circle">
+          <span class="score-num" id="res-score">০</span>
+          <span class="score-total">/ ২০</span>
+        </div>
+        <div id="res-feedback" style="font-size: 20px; font-weight: 700; color: #ffffff;"></div>
+        <div class="stats-row">
+          <div class="stat-chip correct">সঠিক: <span id="res-correct">০</span>টি</div>
+          <div class="stat-chip wrong">ভুল: <span id="res-wrong">০</span>টি</div>
+          <div class="stat-chip unanswered">অনুত্তরিত: <span id="res-unanswered">০</span>টি</div>
+          <div class="stat-chip">সময়: <span id="res-time">০</span></div>
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; justify-content: center;">
+          <button type="button" class="btn btn-primary" onclick="retakeExam()">
+            🔄 পুনরায় পরীক্ষা দিন
+          </button>
+          <button type="button" class="btn btn-outline" onclick="goToLobby()">
+            🏠 হোমে ফিরে যান
+          </button>
+        </div>
+      </div>
+
+      <!-- প্রশ্নভিত্তিক বিশদ পর্যালোচনা (Review Answers) -->
+      <div style="border-bottom: 2px solid rgba(255, 255, 255, 0.08); padding-bottom: 8px;">
+        <h2 style="font-size: 19px; color: #ffffff; font-weight: 700;">
+          💡 সঠিক উত্তর ও বিস্তারিত ব্যাখ্যা (Question Review)
+        </h2>
+      </div>
+
+      <div id="review-container" style="display: flex; flex-direction: column; gap: 16px;">
+        <!-- JS দিয়ে পর্যালোচনা কার্ড রেন্ডার হবে -->
+      </div>
+    </section>
+
+    <!-- ফুটার -->
+    <footer class="footer">
+      <p>রাইদাহ অনলাইন এক্সাম পোর্টাল | radid.cyou</p>
+      <p>© ২০২৬ <a href="https://radid.cyou/">radid.cyou</a> • সর্বস্বত্ব সংরক্ষিত</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // প্রশ্ন ডেটা
+    const questions = [
+  {
+    "id": 1,
+    "q": "সরণের আন্তর্জাতিক (SI) একক কোনটি?",
+    "opts": [
+      "ক) কিলোমিটার",
+      "খ) মিটার",
+      "গ) সেন্টিমিটার",
+      "ঘ) মিলিমিটার"
+    ],
+    "ans": 1,
+    "exp": "সরণ হলো নির্দিষ্ট দিকে বস্তুর অবস্থানের পরিবর্তন। আন্তর্জাতিক পদ্ধতিতে (SI) সরণ ও দূরত্বের একক হলো মিটার (m)।"
+  },
+  {
+    "id": 2,
+    "q": "নির্দিষ্ট দিকে একক সময়ে বস্তুর অতিক্রান্ত দূরত্বকে কী বলে?",
+    "opts": [
+      "ক) দ্রুতি",
+      "খ) ত্বরণ",
+      "গ) বেগ",
+      "ঘ) মন্দন"
+    ],
+    "ans": 2,
+    "exp": "নির্দিষ্ট দিকে একক সময়ে বস্তুর সরণ বা অতিক্রান্ত দূরত্বকে বেগ (Velocity) বলা হয়। দিক নির্দিষ্ট না থাকলে তাকে দ্রুতি বলে।"
+  },
+  {
+    "id": 3,
+    "q": "বৃত্তাকার পথে একবার সম্পূর্ণ ঘুরে আদি অবস্থানে ফিরে আসলে মোট সরণ কত হবে?",
+    "opts": [
+      "ক) পরিধির সমান",
+      "খ) ব্যাসার্ধের সমান",
+      "গ) শূন্য (০)",
+      "ঘ) ব্যাসের সমান"
+    ],
+    "ans": 2,
+    "exp": "যেহেতু বস্তুটির আদি অবস্থান ও শেষ অবস্থান একই বিন্দু, তাই তাদের মধ্যবর্তী কোনো সরলরৈখিক দূরত্ব নেই। ফলে মোট সরণ হবে শূন্য।"
+  },
+  {
+    "id": 4,
+    "q": "যে ত্রিভুজের প্রত্যেকটি কোণ ৯০° অপেক্ষা কম, তাকে কী বলে?",
+    "opts": [
+      "ক) সমকোণী ত্রিভুজ",
+      "খ) স্থূলকোণী ত্রিভুজ",
+      "গ) সূক্ষ্মকোণী ত্রিভুজ",
+      "ঘ) সরলকোণী ত্রিভুজ"
+    ],
+    "ans": 2,
+    "exp": "যে কোণের পরিমাপ ৯০° অপেক্ষা কম তাকে সূক্ষ্মকোণ বলে। যে ত্রিভুজের তিনটি কোণই সূক্ষ্মকোণ, তাকে সূক্ষ্মকোণী ত্রিভুজ বলে।"
+  },
+  {
+    "id": 5,
+    "q": "চতুর্ভুজের চার কোণের পরিমাপের সমষ্টি কত ডিগ্রি?",
+    "opts": [
+      "ক) ১৮০°",
+      "খ) ২৭০°",
+      "গ) ৩৬০°",
+      "ঘ) ৫৪০°"
+    ],
+    "ans": 2,
+    "exp": "একটি কর্ণ দ্বারা চতুর্ভুজকে দুটি ত্রিভুজে ভাগ করা যায়। প্রতিটি ত্রিভুজের ১৮০° করে মোট কোণ ১৮০° × ২ = ৩৬০° বা ৪ সমকোণ।"
+  },
+  {
+    "id": 6,
+    "q": "একটি গাড়ির বেগ প্রতি সেকেন্ডে ৩ মিটার/সেকেন্ড হারে বৃদ্ধি পেলে গাড়িটির ত্বরণ কত?",
+    "opts": [
+      "ক) ৩ মিটার/সেকেন্ড²",
+      "খ) ৬ মিটার/সেকেন্ড²",
+      "গ) ৯ মিটার/সেকেন্ড²",
+      "ঘ) ১.৫ মিটার/সেকেন্ড²"
+    ],
+    "ans": 0,
+    "exp": "সময়ের সাথে বেগ বৃদ্ধির হারকেই ত্বরণ বলে। এখানে প্রতি সেকেন্ডে বেগ বৃদ্ধির হার ৩ মি/সে, সুতরাং ত্বরণ ৩ মিটার/সেকেন্ড²।"
+  },
+  {
+    "id": 7,
+    "q": "পাঠ্যবই অনুযায়ী, রম্বসের বিপরীত কোণগুলো সর্বদা কেমন হয়?",
+    "opts": [
+      "ক) অসমান",
+      "খ) পরস্পর সমান",
+      "গ) সমকোণ",
+      "ঘ) সরলকোণ"
+    ],
+    "ans": 1,
+    "exp": "রম্বস হলো এমন একটি সামান্তরিক যার সব বাহু সমান। সামান্তরিকের বৈশিষ্ট্য অনুযায়ী রম্বসের বিপরীত কোণগুলো পরস্পর সমান।"
+  },
+  {
+    "id": 8,
+    "q": "২০ মিটার/সেকেন্ড বেগে চলন্ত একটি গাড়ি ৫ সেকেন্ডে কত দূরত্ব অতিক্রম করবে?",
+    "opts": [
+      "ক) ৫০ মিটার",
+      "খ) ১০০ মিটার",
+      "গ) ১৫০ মিটার",
+      "ঘ) ২০০ মিটার"
+    ],
+    "ans": 1,
+    "exp": "আমরা জানি, দূরত্ব (s) = বেগ (v) × সময় (t)। এখানে s = ২০ × ৫ = ১০০ মিটার।"
+  },
+  {
+    "id": 9,
+    "q": "উদ্ভিদের সালোকসংশ্লেষণ প্রক্রিয়ায় বায়ুমণ্ডল থেকে প্রধান কাঁচামাল হিসেবে কোন গ্যাস গৃহীত হয়?",
+    "opts": [
+      "ক) অক্সিজেন",
+      "খ) নাইট্রোজেন",
+      "গ) কার্বন ডাই-অক্সাইড",
+      "ঘ) হাইড্রোজেন"
+    ],
+    "ans": 2,
+    "exp": "উদ্ভিদ সালোকসংশ্লেষণ প্রক্রিয়ায় সূর্যালোক ও ক্লোরোফিলের উপস্থিতিতে পানি এবং বায়ুর কার্বন ডাই-অক্সাইড (CO₂) ব্যবহার করে শর্করা খাদ্য তৈরি করে।"
+  },
+  {
+    "id": 10,
+    "q": "উদ্ভিদের পাতা ও কচি কাণ্ডকে সবুজ দেখায় কোন রঞ্জক পদার্থের উপস্থিতির কারণে?",
+    "opts": [
+      "ক) ক্রোমোপ্লাস্ট",
+      "খ) ক্লোরোফিল",
+      "গ) লিউকোপ্লাস্ট",
+      "ঘ) ক্যারোটিনয়েড"
+    ],
+    "ans": 1,
+    "exp": "উদ্ভিদের প্লাস্টিডে ক্লোরোফিল নামক সবুজ রঞ্জক পদার্থ থাকার কারণে পাতা ও কচি ডালপালা সবুজ দেখায়।"
+  },
+  {
+    "id": 11,
+    "q": "৩ : ৫ অনুপাতটির সমতুল অনুপাত কোনটি?",
+    "opts": [
+      "ক) ৫ : ৩",
+      "খ) ৬ : ১০",
+      "গ) ৯ : ২০",
+      "ঘ) ১৫ : ২০"
+    ],
+    "ans": 1,
+    "exp": "অনুপাতের উভয় পদকে একই সংখ্যা (২) দিয়ে গুণ করলে পাই: (৩ × ২) : (৫ × ২) = ৬ : ১০। সুতরাং এটি একটি সমতুল অনুপাত।"
+  },
+  {
+    "id": 12,
+    "q": "১ কিলোমিটার (km) কত মিটারের (m) সমান?",
+    "opts": [
+      "ক) ১০০ মিটার",
+      "খ) ৫০০ মিটার",
+      "গ) ১০০০ মিটার",
+      "ঘ) ১০,০০০ মিটার"
+    ],
+    "ans": 2,
+    "exp": "মেট্রিক পদ্ধতিতে 'কিলো' শব্দের অর্থ ১০০০ গুণ। সুতরাং ১ কিলোমিটার = ১০০০ মিটার।"
+  },
+  {
+    "id": 13,
+    "q": "সুস্থ মানবদেহের স্বাভাবিক তাপমাত্রা কত ডিগ্রি ফারেনহাইট?",
+    "opts": [
+      "ক) ৯৬.৪°F",
+      "খ) ৯৮.৪°F",
+      "গ) ১০২.৪°F",
+      "ঘ) ১০৪.২°F"
+    ],
+    "ans": 1,
+    "exp": "একজন সুস্থ মানুষের দেহের স্বাভাবিক তাপমাত্রা প্রায় ৯৮.৪° ডিগ্রি ফারেনহাইট (বা প্রায় ৩৬.৯° ডিগ্রি সেলসিয়াস)।"
+  },
+  {
+    "id": 14,
+    "q": "আলোর সরলরেখায় চলার প্রাকৃতিক ধর্মকে কী বলা হয়?",
+    "opts": [
+      "ক) আলোর প্রতিফলন",
+      "খ) আলোর সরলরৈখিক গতি",
+      "গ) আলোর প্রতিসরণ",
+      "ঘ) আলোর বিচ্ছুরণ"
+    ],
+    "ans": 1,
+    "exp": "স্বচ্ছ সমসত্ত্ব মাধ্যমে আলো সর্বদা সরলরেখায় চলে। আলোর এই ধর্মকে আলোর সরলরৈখিক গতি (Rectilinear Propagation of Light) বলে।"
+  },
+  {
+    "id": 15,
+    "q": "যে সরলযন্ত্রে ভার ও প্রযুক্ত বলের মাঝে ফালক্রাম অবস্থান করে, সেটি কোন শ্রেণির লিভার?",
+    "opts": [
+      "ক) প্রথম শ্রেণির লিভার",
+      "খ) দ্বিতীয় শ্রেণির লিভার",
+      "গ) তৃতীয় শ্রেণির লিভার",
+      "ঘ) চক্র ও অক্ষদণ্ড"
+    ],
+    "ans": 0,
+    "exp": "প্রথম শ্রেণির লিভারে ফালক্রামটি প্রযুক্ত বল ও ভারের মাঝামাঝি থাকে (যেমন: কাঁচি, প্লায়ার্স, ঢেঁকি ইত্যাদি)।"
+  },
+  {
+    "id": 16,
+    "q": "একটি সমকোণী ত্রিভুজের সমকোণ ছাড়া অপর কোণ দুটি সর্বদা কী ধরনের কোণ?",
+    "opts": [
+      "ক) সূক্ষ্মকোণ",
+      "খ) স্থূলকোণ",
+      "গ) সরলকোণ",
+      "ঘ) প্রবৃদ্ধ কোণ"
+    ],
+    "ans": 0,
+    "exp": "ত্রিভুজের তিন কোণের সমষ্টি ১৮০°। একটি কোণ সমকোণ (৯০°) হলে বাকি দুটি কোণের যোগফল ৯০° হবে, অর্থাৎ দুটি কোণই অবশ্যই সূক্ষ্মকোণ (< ৯০°)।"
+  },
+  {
+    "id": 17,
+    "q": "জীবজগতের আধুনিক শ্রেণিবিন্যাসে সবচেয়ে বড় ও সর্বোচ্চ ধাপ বা একক কোনটি?",
+    "opts": [
+      "ক) প্রজাতি",
+      "খ) গণ",
+      "গ) রাজ্য বা জগৎ (Kingdom)",
+      "ঘ) পর্ব"
+    ],
+    "ans": 2,
+    "exp": "জীবজগতের শ্রেণিবিন্যাসের সর্বোচ্চ বা বৃহত্তম ধাপ হলো রাজ্য বা জগৎ (Kingdom), আর সর্বনিম্ন বা মূল একক হলো প্রজাতি (Species)।"
+  },
+  {
+    "id": 18,
+    "q": "একটি স্থির মোটরসাইকেল চলা শুরু করে ৪ সেকেন্ডে ১২ মিটার/সেকেন্ড বেগ অর্জন করলে ত্বরণ কত?",
+    "opts": [
+      "ক) ২ মিটার/সেকেন্ড²",
+      "খ) ৩ মিটার/সেকেন্ড²",
+      "গ) ৪ মিটার/সেকেন্ড²",
+      "ঘ) ৬ মিটার/সেকেন্ড²"
+    ],
+    "ans": 1,
+    "exp": "ত্বরণ = (শেষ বেগ - আদি বেগ) / সময় = (১২ - ০) / ৪ = ৩ মিটার/সেকেন্ড²।"
+  },
+  {
+    "id": 19,
+    "q": "বায়ুমণ্ডলে কোন গ্যাসের পরিমাণ শতকরা হিসেবে সবচেয়ে বেশি?",
+    "opts": [
+      "ক) অক্সিজেন",
+      "খ) কার্বন ডাই-অক্সাইড",
+      "গ) নাইট্রোজেন",
+      "ঘ) আর্গন"
+    ],
+    "ans": 2,
+    "exp": "বায়ুমণ্ডলে নাইট্রোজেন গ্যাসের পরিমাণ প্রায় ৭৮.০৮%, অক্সিজেন প্রায় ২০.৯৫% এবং কার্বন ডাই-অক্সাইড প্রায় ০.০৪%।"
+  },
+  {
+    "id": 20,
+    "q": "টর্চলাইটে ব্যাটারির সঞ্চিত রাসায়নিক শক্তি কোন শক্তিতে রূপান্তরিত হয়?",
+    "opts": [
+      "ক) শব্দ শক্তি",
+      "খ) আলোক ও তাপ শক্তি",
+      "গ) নিউক্লীয় শক্তি",
+      "ঘ) চৌম্বক শক্তি"
+    ],
+    "ans": 1,
+    "exp": "টর্চলাইট জ্বালালে ব্যাটারির রাসায়নিক শক্তি প্রথমে বিদ্যুৎ শক্তিতে এবং পরবর্তীতে বাল্বের মাধ্যমে আলোক ও তাপ শক্তিতে রূপান্তরিত হয়।"
+  }
+];
+    const TOTAL_QUESTIONS = questions.length;
+    const EXAM_DURATION_MINUTES = 20;
+
+    const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    function toBnNum(num) {
+      return String(num).replace(/\d/g, d => bnDigits[d]);
+    }
+
+    // স্টেট
+    let currentAnswers = {}; // { qId: optIndex }
+    let timerInterval = null;
+    let timeRemaining = EXAM_DURATION_MINUTES * 60; // seconds
+    let examStartTime = null;
+
+    // লোকাল স্টোরেজ কি
+    const CACHE_KEY_ACTIVE = 'raidah_exam_active';
+    const CACHE_KEY_HISTORY = 'raidah_exam_history';
+
+    // ১. ইনিশিয়ালাইজেশন
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHistory();
+      checkActiveExam();
+    });
+
+    // ২. হিস্ট্রি রেন্ডার
+    function renderHistory() {
+      const historyList = document.getElementById('history-list');
+      const raw = localStorage.getItem(CACHE_KEY_HISTORY);
+      const history = raw ? JSON.parse(raw) : [];
+
+      if (history.length === 0) {
+        historyList.innerHTML = '<div style="color: var(--text-muted); font-size: 13.5px; padding: 8px 0;">ডিভাইসে এখনো কোনো পূর্ববর্তী পরীক্ষার রেকর্ড নেই।</div>';
+        return;
+      }
+
+      let html = '';
+      history.slice().reverse().forEach((item, idx) => {
+        const perc = Math.round((item.score / item.total) * 100);
+        html += `
+          <div class="history-item">
+            <div>
+              <div style="font-weight: 700; color: #ffffff; font-size: 15px;">
+                স্কোর: ${toBnNum(item.score)} / ${toBnNum(item.total)} (${toBnNum(perc)}%)
+              </div>
+              <div style="font-size: 12.5px; color: var(--text-muted);">
+                তারিখ: ${item.dateStr} • সময় লেগেছে: ${toBnNum(item.timeTaken)}
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline" style="padding: 6px 12px; font-size: 12.5px;" onclick="viewHistoryItem(${history.length - 1 - idx})">
+              🔍 রিভিউ দেখুন
+            </button>
+          </div>
+        `;
+      });
+      historyList.innerHTML = html;
+    }
+
+    function clearHistory() {
+      if (confirm('আপনি কি পূর্বের সব পরীক্ষার হিস্ট্রি মুছে ফেলতে চান?')) {
+        localStorage.removeItem(CACHE_KEY_HISTORY);
+        renderHistory();
+      }
+    }
+
+    // ৩. অ্যাক্টিভ এক্সাম চেক
+    function checkActiveExam() {
+      const saved = localStorage.getItem(CACHE_KEY_ACTIVE);
+      if (saved) {
+        try {
+          const data = JSON.parse(saved);
+          if (data && data.status === 'running') {
+            const elapsed = Math.floor((Date.now() - data.startTime) / 1000);
+            const remaining = (EXAM_DURATION_MINUTES * 60) - elapsed;
+            if (remaining > 0) {
+              if (confirm('আপনার ডিভাইসে একটি চলমান পরীক্ষার অগ্রগতি সংরক্ষিত রয়েছে। আপনি কি পরীক্ষাটি চালিয়ে যেতে চান?')) {
+                resumeExam(data, remaining);
+                return;
+              } else {
+                localStorage.removeItem(CACHE_KEY_ACTIVE);
+              }
+            } else {
+              localStorage.removeItem(CACHE_KEY_ACTIVE);
+            }
+          }
+        } catch(e) {}
+      }
+    }
+
+    // ৪. পরীক্ষা শুরু
+    function startExam() {
+      currentAnswers = {};
+      timeRemaining = EXAM_DURATION_MINUTES * 60;
+      examStartTime = Date.now();
+
+      // সেভ টু একটিভ ক্যাশ
+      saveActiveExam();
+
+      // ভিউ চেঞ্জ
+      document.getElementById('view-lobby').style.display = 'none';
+      document.getElementById('view-result').style.display = 'none';
+      document.getElementById('view-exam').style.display = 'flex';
+
+      renderQuestions();
+      renderPalette();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resumeExam(data, remainingSec) {
+      currentAnswers = data.answers || {};
+      timeRemaining = remainingSec;
+      examStartTime = data.startTime;
+
+      document.getElementById('view-lobby').style.display = 'none';
+      document.getElementById('view-result').style.display = 'none';
+      document.getElementById('view-exam').style.display = 'flex';
+
+      renderQuestions();
+      renderPalette();
+      updateAnsweredCount();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function saveActiveExam() {
+      const data = {
+        startTime: examStartTime,
+        answers: currentAnswers,
+        status: 'running'
+      };
+      localStorage.setItem(CACHE_KEY_ACTIVE, JSON.stringify(data));
+    }
+
+    // ৫. প্রশ্ন রেন্ডার
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      let html = '';
+
+      questions.forEach((q, idx) => {
+        let optsHtml = '';
+        q.opts.forEach((opt, oIdx) => {
+          const isSelected = currentAnswers[q.id] === oIdx;
+          optsHtml += `
+            <div class="opt-btn ${isSelected ? 'selected' : ''}" onclick="selectAnswer(${q.id}, ${oIdx})">
+              <span class="opt-circle"></span>
+              <span>${opt}</span>
+            </div>
+          `;
+        });
+
+        html += `
+          <article class="q-card" id="q-card-${q.id}">
+            <div class="q-head">
+              <div class="q-title">
+                <span class="q-num">${toBnNum(idx+1)}.</span>
+                ${q.q}
+              </div>
+              <span class="q-badge">মান: ১</span>
+            </div>
+            <div class="opts-grid">
+              ${optsHtml}
+            </div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // ৬. প্যালেট রেন্ডার
+    function renderPalette() {
+      const palette = document.getElementById('palette-grid');
+      let html = '';
+      questions.forEach((q, idx) => {
+        const isAnswered = currentAnswers[q.id] !== undefined;
+        html += `
+          <a href="#q-card-${q.id}" class="palette-btn ${isAnswered ? 'answered' : ''}" id="palette-btn-${q.id}">
+            ${toBnNum(idx+1)}
+          </a>
+        `;
+      });
+      palette.innerHTML = html;
+    }
+
+    // ৭. উত্তর নির্বাচন
+    function selectAnswer(qId, optIdx) {
+      if (currentAnswers[qId] === optIdx) {
+        delete currentAnswers[qId];
+      } else {
+        currentAnswers[qId] = optIdx;
+      }
+
+      saveActiveExam();
+      updateQuestionCard(qId);
+      updatePaletteBtn(qId);
+      updateAnsweredCount();
+    }
+
+    function updateQuestionCard(qId) {
+      const card = document.getElementById('q-card-' + qId);
+      if (!card) return;
+      const btns = card.querySelectorAll('.opt-btn');
+      btns.forEach((btn, idx) => {
+        if (currentAnswers[qId] === idx) {
+          btn.classList.add('selected');
+        } else {
+          btn.classList.remove('selected');
+        }
+      });
+    }
+
+    function updatePaletteBtn(qId) {
+      const btn = document.getElementById('palette-btn-' + qId);
+      if (!btn) return;
+      if (currentAnswers[qId] !== undefined) {
+        btn.classList.add('answered');
+      } else {
+        btn.classList.remove('answered');
+      }
+    }
+
+    function updateAnsweredCount() {
+      const count = Object.keys(currentAnswers).length;
+      document.getElementById('answered-count').innerText = toBnNum(count);
+    }
+
+    // ৮. টাইমার
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        timeRemaining--;
+        updateTimerDisplay();
+
+        if (timeRemaining <= 0) {
+          clearInterval(timerInterval);
+          alert('পরীক্ষার নির্ধারিত ২০ মিনিট সময় সমাপ্ত হয়েছে! আপনার উত্তরপত্র স্বয়ংক্রিয়ভাবে জমা নেওয়া হচ্ছে।');
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(timeRemaining / 60);
+      const s = timeRemaining % 60;
+      const str = (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s);
+      const clockEl = document.getElementById('timer-display');
+      clockEl.innerText = toBnNum(str);
+
+      if (timeRemaining <= 120) {
+        clockEl.className = 'timer-clock danger';
+      } else if (timeRemaining <= 300) {
+        clockEl.className = 'timer-clock warning';
+      } else {
+        clockEl.className = 'timer-clock';
+      }
+    }
+
+    // ৯. সাবমিট কনফার্মেশন
+    function confirmSubmit() {
+      const answered = Object.keys(currentAnswers).length;
+      const unattempted = TOTAL_QUESTIONS - answered;
+      let msg = 'আপনি কি পরীক্ষা জমা দিতে নিশ্চিত?';
+      if (unattempted > 0) {
+        msg = 'আপনার এখনো ' + toBnNum(unattempted) + 'টি প্রশ্ন অনুত্তরিত রয়েছে! আপনি কি এখনই পরীক্ষা জমা দিতে চান?';
+      }
+      if (confirm(msg)) {
+        submitExam();
+      }
+    }
+
+    // ১০. সাবমিট ও ফলাফল প্রসেসিং
+    function submitExam() {
+      clearInterval(timerInterval);
+      const elapsed = Math.floor((Date.now() - examStartTime) / 1000);
+      const m = Math.floor(elapsed / 60);
+      const s = elapsed % 60;
+      const timeStr = m + ' মিনিট ' + (s < 10 ? '0' + s : s) + ' সেকেন্ড';
+
+      let score = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      questions.forEach(q => {
+        const uAns = currentAnswers[q.id];
+        if (uAns !== undefined) {
+          if (uAns === q.ans) {
+            score++;
+            correctCount++;
+          } else {
+            wrongCount++;
+          }
+        }
+      });
+
+      const unattemptedCount = TOTAL_QUESTIONS - (correctCount + wrongCount);
+
+      // হিস্ট্রিতে সেভ করা
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const record = {
+        score: score,
+        total: TOTAL_QUESTIONS,
+        correct: correctCount,
+        wrong: wrongCount,
+        unanswered: unattemptedCount,
+        timeTaken: timeStr,
+        dateStr: dateStr,
+        answers: currentAnswers
+      };
+
+      const historyRaw = localStorage.getItem(CACHE_KEY_HISTORY);
+      const history = historyRaw ? JSON.parse(historyRaw) : [];
+      history.push(record);
+      localStorage.setItem(CACHE_KEY_HISTORY, JSON.stringify(history));
+
+      // অ্যাক্টিভ ক্যাশ মুছে ফেলা
+      localStorage.removeItem(CACHE_KEY_ACTIVE);
+
+      // রেজাল্ট প্রদর্শন
+      showResults(record);
+    }
+
+    // ১১. রেজাল্ট ডিসপ্লে
+    function showResults(data) {
+      document.getElementById('view-lobby').style.display = 'none';
+      document.getElementById('view-exam').style.display = 'none';
+      document.getElementById('view-result').style.display = 'flex';
+
+      document.getElementById('res-score').innerText = toBnNum(data.score);
+      document.getElementById('res-correct').innerText = toBnNum(data.correct);
+      document.getElementById('res-wrong').innerText = toBnNum(data.wrong);
+      document.getElementById('res-unanswered').innerText = toBnNum(data.unanswered);
+      document.getElementById('res-time').innerText = toBnNum(data.timeTaken);
+
+      const perc = (data.score / data.total) * 100;
+      let feedback = 'চমৎকার পারফরম্যান্স! 🌟';
+      if (perc < 40) {
+        feedback = 'আরও বেশি অনুশীলনের প্রয়োজন! 📚';
+      } else if (perc < 70) {
+        feedback = 'ভালো হয়েছে, আরেকটু চেষ্টা করলে আরও ভালো হবে! 👍';
+      } else if (perc < 90) {
+        feedback = 'অনেক সুন্দর ফলাফল! শুভকামনা! 🎯';
+      }
+      document.getElementById('res-feedback').innerText = feedback;
+
+      // রিভিউ কার্ডস রেন্ডার
+      renderReview(data.answers);
+      renderHistory();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderReview(userAnswers) {
+      const container = document.getElementById('review-container');
+      let html = '';
+
+      questions.forEach((q, idx) => {
+        const uAns = userAnswers[q.id];
+        const isCorrect = uAns === q.ans;
+        const isAnswered = uAns !== undefined;
+
+        let optsHtml = '';
+        q.opts.forEach((opt, oIdx) => {
+          let extraClass = '';
+          if (oIdx === q.ans) {
+            extraClass = 'review-correct';
+          } else if (oIdx === uAns && !isCorrect) {
+            extraClass = 'review-wrong';
+          }
+
+          optsHtml += `
+            <div class="opt-btn ${extraClass}">
+              <span>${opt}</span>
+              ${oIdx === q.ans ? '<span style="margin-left:auto; color:#34d399; font-weight:bold;">✓ সঠিক</span>' : ''}
+              ${oIdx === uAns && !isCorrect ? '<span style="margin-left:auto; color:#f43f5e; font-weight:bold;">✕ তোমার উত্তর</span>' : ''}
+            </div>
+          `;
+        });
+
+        html += `
+          <article class="q-card" style="border-left: 4px solid ${isCorrect ? '#10b981' : (isAnswered ? '#f43f5e' : '#94a3b8')};">
+            <div class="q-head">
+              <div class="q-title">
+                <span class="q-num">${toBnNum(idx+1)}.</span>
+                ${q.q}
+              </div>
+              <span class="q-badge" style="color: ${isCorrect ? '#34d399' : (isAnswered ? '#f43f5e' : '#94a3b8')}; font-weight:700;">
+                ${isCorrect ? '✅ সঠিক (+১)' : (isAnswered ? '❌ ভুল (০)' : '⚪ অনুত্তরিত')}
+              </span>
+            </div>
+            <div class="opts-grid">
+              ${optsHtml}
+            </div>
+            <div class="explanation-box">
+              <span class="exp-title">💡 সঠিক উত্তর ও ব্যাখ্যা:</span>
+              <strong>${q.opts[q.ans]}</strong> — ${q.exp}
+            </div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function viewHistoryItem(idx) {
+      const raw = localStorage.getItem(CACHE_KEY_HISTORY);
+      if (!raw) return;
+      const history = JSON.parse(raw);
+      if (history[idx]) {
+        showResults(history[idx]);
+      }
+    }
+
+    function retakeExam() {
+      startExam();
+    }
+
+    function goToLobby() {
+      document.getElementById('view-result').style.display = 'none';
+      document.getElementById('view-exam').style.display = 'none';
+      document.getElementById('view-lobby').style.display = 'flex';
+      renderHistory();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
