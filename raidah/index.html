@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>রাইদাহ — অনলাইন লাইভ এক্সাম পোর্টাল | radid.cyou</title>
-  <meta name="title" content="রাইদাহ — অনলাইন লাইভ এক্সাম পোর্টাল | radid.cyou" />
-  <meta name="description" content="রাইদাহ (Raidah) অনলাইন লাইভ মূল্যায়ন ও পরীক্ষা পোর্টাল — ডিভাইস ক্যাশ সেভ, লাইভ টাইমার, স্বয়ংক্রিয় ফলাফল ও উত্তর পর্যালোচনা।" />
+  <title>রাইদাহ — অনলাইন লাইভ এক্সাম (৭ম শ্রেণি: বাংলা ২য় পত্র) | radid.cyou</title>
+  <meta name="title" content="রাইদাহ — অনলাইন লাইভ এক্সাম (৭ম শ্রেণি: বাংলা ২য় পত্র) | radid.cyou" />
+  <meta name="description" content="রাইদাহ (Raidah) সপ্তম শ্রেণি বাংলা ব্যাকরণ ও নির্মিতি (শব্দার্থ: বিপরীতার্থক শব্দ, সমোচ্চারিত ভিন্নার্থক শব্দ, এক কথায় প্রকাশ ও বাগধারা) ৩০টি বহুনির্বাচনী লাইভ পরীক্ষা ও ফলাফল।" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0a0e17" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
@@ -126,19 +126,27 @@
       font-weight: 700;
       padding: 4px 14px;
       border-radius: 9999px;
-      letter-spacing: 0.2px;
+    }
+
+    .header-tag {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 9999px;
     }
 
     .page-title {
       font-size: 26px;
       font-weight: 800;
+      line-height: 1.3;
       color: #ffffff;
-      line-height: 1.35;
-      letter-spacing: -0.3px;
     }
 
     .page-title span {
-      background: linear-gradient(135deg, #38bdf8 0%, #ec4899 100%);
+      background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -152,30 +160,29 @@
     .meta-pill {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 8px;
       font-size: 13px;
-      font-weight: 500;
-      padding: 4px 10px;
-      border-radius: 6px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .meta-pill.highlight {
-      background: rgba(245, 158, 11, 0.15);
-      border-color: rgba(245, 158, 11, 0.4);
-      color: #fbbf24;
-      font-weight: 700;
+    .meta-pill strong {
+      color: var(--text-main);
     }
 
-    /* স্টিকি এক্সাম বার (পরীক্ষা চলাকালীন) */
+    /* স্টিকি অ্যাকশন বার (পরীক্ষা চলাকালীন) */
     .sticky-exam-bar {
       position: sticky;
-      top: 14px;
+      top: 12px;
       z-index: 100;
       background: rgba(15, 23, 42, 0.95);
       border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 14px;
       padding: 12px 20px;
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px);
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
       display: flex;
       align-items: center;
@@ -184,16 +191,12 @@
       gap: 12px;
     }
 
-    .timer-wrap {
+    .timer-badge {
       display: flex;
       align-items: center;
       gap: 8px;
-    }
-
-    .timer-label {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--text-muted);
-      font-weight: 600;
     }
 
     .timer-clock {
@@ -209,74 +212,83 @@
     }
 
     .timer-clock.warning {
-      color: #fbbf24;
-      border-color: #fbbf24;
+      color: #f59e0b;
       background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.4);
     }
 
     .timer-clock.danger {
       color: #f43f5e;
-      border-color: #f43f5e;
       background: rgba(244, 63, 94, 0.15);
-      animation: pulse 1s infinite;
+      border-color: rgba(244, 63, 94, 0.4);
+      animation: pulse 1s infinite alternate;
     }
 
     @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.6; }
+      from { opacity: 1; }
+      to { opacity: 0.6; }
     }
 
     .progress-info {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-main);
+      font-size: 13.5px;
+      color: var(--text-muted);
     }
 
-    /* প্রশ্ন নেভিগেশন গ্রিড */
+    .progress-info strong {
+      color: #38bdf8;
+    }
+
+    /* কুইক প্যালেট গ্রিড */
     .palette-box {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 14px;
-      padding: 16px 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .palette-title {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
-      color: var(--text-main);
+      color: var(--text-muted);
       display: flex;
       justify-content: space-between;
-      align-items: center;
     }
 
     .palette-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      gap: 6px;
     }
 
     .palette-btn {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text-muted);
+      width: 100%;
+      height: 38px;
       border-radius: 8px;
-      padding: 8px 4px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      text-align: center;
       text-decoration: none;
-      transition: all 0.15s ease;
+      transition: all 0.2s ease;
+    }
+
+    .palette-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
     }
 
     .palette-btn.answered {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: var(--accent-emerald);
-      color: #34d399;
-      font-weight: 700;
+      background: rgba(56, 189, 248, 0.2);
+      border-color: rgba(56, 189, 248, 0.6);
+      color: #38bdf8;
     }
 
     /* প্রশ্ন কার্ড */
@@ -285,55 +297,65 @@
       border: 1px solid var(--card-border);
       border-radius: 14px;
       padding: 20px;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
       transition: border-color 0.2s ease;
-    }
-
-    .q-card:hover {
-      border-color: rgba(56, 189, 248, 0.3);
+      scroll-margin-top: 90px;
     }
 
     .q-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
+      gap: 12px;
     }
 
     .q-title {
-      font-size: 16.5px;
+      font-size: 17px;
       font-weight: 700;
+      line-height: 1.5;
       color: #ffffff;
-      line-height: 1.6;
     }
 
     .q-num {
+      display: inline-block;
       color: var(--accent-blue);
-      margin-right: 4px;
+      font-weight: 800;
+      margin-right: 6px;
     }
 
     .q-badge {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 3px 10px;
+      border-radius: 6px;
       font-size: 12px;
       color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.04);
-      padding: 2px 8px;
-      border-radius: 6px;
       white-space: nowrap;
     }
 
+    .q-topic-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    /* অপশন গ্রিড */
     .opts-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr;
       gap: 10px;
     }
 
-    @media (max-width: 600px) {
+    @media (min-width: 640px) {
       .opts-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
       }
     }
 
@@ -342,29 +364,26 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 10px;
       padding: 12px 16px;
+      color: var(--text-main);
       font-size: 14.5px;
-      color: #cbd5e1;
       cursor: pointer;
-      user-select: none;
-      transition: all 0.2s ease;
       display: flex;
       align-items: center;
       gap: 10px;
+      transition: all 0.2s ease;
       text-align: left;
     }
 
     .opt-btn:hover {
-      background: rgba(255, 255, 255, 0.07);
-      border-color: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.18);
     }
 
     .opt-btn.selected {
       background: rgba(56, 189, 248, 0.15);
       border-color: var(--accent-blue);
       color: #ffffff;
-      font-weight: 600;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.15);
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
     }
 
     .opt-circle {
@@ -373,42 +392,31 @@
       border-radius: 50%;
       border: 2px solid rgba(255, 255, 255, 0.2);
       flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       transition: all 0.2s ease;
     }
 
     .opt-btn.selected .opt-circle {
       border-color: var(--accent-blue);
-      background: var(--accent-blue);
+      background-color: var(--accent-blue);
+      box-shadow: 0 0 6px var(--accent-blue);
     }
 
-    .opt-btn.selected .opt-circle::after {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #0f172a;
-    }
-
-    /* ফলাফল রিভিউ কার্ড স্টাইল */
+    /* রিভিউ মোড অপশন কালার */
     .opt-btn.review-correct {
       background: rgba(16, 185, 129, 0.18) !important;
       border-color: var(--accent-emerald) !important;
-      color: #ffffff !important;
+      color: #34d399 !important;
       font-weight: 700;
     }
 
     .opt-btn.review-wrong {
       background: rgba(244, 63, 94, 0.18) !important;
       border-color: var(--accent-rose) !important;
-      color: #ffffff !important;
-      text-decoration: line-through;
+      color: #fb7185 !important;
     }
 
     .explanation-box {
-      background: rgba(56, 189, 248, 0.05);
+      background: rgba(56, 189, 248, 0.06);
       border-left: 3px solid var(--accent-blue);
       border-radius: 0 8px 8px 0;
       padding: 12px 16px;
@@ -489,8 +497,8 @@
     }
 
     .score-circle {
-      width: 100px;
-      height: 100px;
+      width: 110px;
+      height: 110px;
       border-radius: 50%;
       background: rgba(16, 185, 129, 0.15);
       border: 3px solid var(--accent-emerald);
@@ -503,7 +511,7 @@
     }
 
     .score-num {
-      font-size: 30px;
+      font-size: 32px;
       font-weight: 800;
       line-height: 1;
       font-family: 'Fira Code', monospace;
@@ -615,42 +623,43 @@
   </style>
 </head>
 <body>
-
-  <!-- অ্যাম্বিয়েন্ট ব্যাকগ্রাউন্ড -->
-  <div class="ambient-bg" aria-hidden="true"></div>
-  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="ambient-bg"></div>
+  <div class="ambient-grid"></div>
 
   <main class="container">
-
-    <!-- হেডার -->
-    <header class="header-card">
-      <div class="header-top">
-        <div class="header-badge">⚡ অনলাইন লাইভ এক্সাম প্ল্যাটফর্ম</div>
-        <div id="device-cache-pill" class="meta-pill" style="font-size: 12px; color: #34d399; border-color: rgba(52, 211, 153, 0.3);">
-          💾 ডিভাইস ক্যাশ সেভ সক্রিয়
-        </div>
-      </div>
-      <h1 class="page-title">লাইভ পরীক্ষা — <span>রাইদাহ (Raidah)</span></h1>
-      
-      <div class="meta-pills">
-        <span class="meta-pill">শ্রেণি: ষষ্ঠ / আদর্শ মূল্যায়ন</span>
-        <span class="meta-pill highlight">মোট প্রশ্ন: ২০টি</span>
-        <span class="meta-pill highlight">পূর্ণমান: ২০</span>
-        <span class="meta-pill">সময়: ২০ মিনিট</span>
-        <span class="meta-pill">নেগেটিভ মার্কিং: নেই</span>
-      </div>
-    </header>
-
-    <!-- ১. লবি / শুরু করার ভিউ (Lobby View) -->
+    <!-- ১. লবি ভিউ (পরীক্ষা শুরুর পূর্বে) -->
     <section id="view-lobby" style="display: flex; flex-direction: column; gap: 20px;">
-      <div class="q-card" style="text-align: center; padding: 36px 20px;">
-        <div style="font-size: 42px; margin-bottom: 12px;">📝</div>
-        <h2 style="font-size: 22px; color: #ffffff; margin-bottom: 8px;">তুমি কি পরীক্ষার জন্য প্রস্তুত?</h2>
-        <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto 24px; font-size: 15px;">
-          এই পরীক্ষায় মোট ২০টি বহু-নির্বাচনী প্রশ্ন রয়েছে। প্রতিটি প্রশ্নের মান ১। পরীক্ষা শুরু করলে লাইভ টাইমার চালু হবে এবং তোমার উত্তরগুলো স্বয়ংক্রিয়ভাবে ডিভাইসে সংরক্ষিত থাকবে।
+      <header class="header-card">
+        <div class="header-top">
+          <span class="header-badge">🇧🇩 NCTB ২০২৬ শিক্ষাক্রম</span>
+          <span class="header-tag">অধ্যায় ১০: শব্দার্থ (পৃষ্ঠা ৭৯–৯১)</span>
+        </div>
+        <h1 class="page-title">লাইভ পরীক্ষা — <span>রাইদাহ (Raidah)</span></h1>
+        <p style="color: var(--text-muted); font-size: 15px;">
+          সপ্তম শ্রেণি • বাংলা ২য় পত্র (ব্যাকরণ ও নির্মিতি) • ৩০টি গুরুত্বপূর্ণ বহুনির্বাচনী প্রশ্ন
         </p>
-        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-          <button type="button" id="start-exam-btn" class="btn btn-primary" onclick="startExam()" style="font-size: 16px; padding: 14px 32px;">
+
+        <div class="meta-pills">
+          <div class="meta-pill">📋 মোট প্রশ্ন: <strong>৩০টি</strong></div>
+          <div class="meta-pill">⏱️ পরীক্ষার সময়: <strong>৩০ মিনিট</strong></div>
+          <div class="meta-pill">🎯 পূর্ণমান: <strong>৩০</strong></div>
+          <div class="meta-pill">💾 প্রগ্রেস: <strong>ডিভাইসে অটো-সেভ</strong></div>
+        </div>
+      </header>
+
+      <!-- সিলেবাস ও নির্দেশনা কার্ড -->
+      <div class="header-card" style="gap: 12px;">
+        <h2 style="font-size: 18px; font-weight: 700; color: #ffffff;">📌 পরীক্ষার সিলেবাস ও নির্দেশনাবলি:</h2>
+        <ul style="padding-left: 20px; color: #cbd5e1; font-size: 14.5px; display: flex; flex-direction: column; gap: 6px;">
+          <li><strong>সিলেবাসের টপিকসমূহ:</strong> বিপরীতার্থক শব্দ (৭টি), সমোচ্চারিত ভিন্নার্থক শব্দ (৮টি), এক কথায় প্রকাশ (৮টি) এবং বাগধারা (৭টি)।</li>
+          <li>প্রতিটি প্রশ্নের মান ১ নম্বর। কোনো নেগেটিভ মার্কিং নেই।</li>
+          <li>তুমি উত্তর সিলেক্ট করার সাথে সাথেই তা তোমার ডিভাইসের লোকাল স্টোরেজে স্বয়ংক্রিয়ভাবে সংরক্ষিত হবে।</li>
+          <li>ভুলবশত পেজ রিলোড হলেও তোমার উত্তর ও অবশিষ্ট সময় সুরক্ষিত থাকবে।</li>
+          <li>নির্ধারিত ৩০ মিনিট শেষ হলে উত্তরপত্র স্বয়ংক্রিয়ভাবে জমা হবে।</li>
+        </ul>
+
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 10px;">
+          <button type="button" id="start-exam-btn" class="btn btn-primary" onclick="startExam()" style="font-size: 16px; padding: 14px 36px;">
             🚀 পরীক্ষা শুরু করুন
           </button>
         </div>
@@ -659,350 +668,539 @@
       <!-- পূর্বের পরীক্ষার হিস্ট্রি কার্ড -->
       <div class="history-card" id="history-container">
         <div style="display: flex; justify-content: space-between; align-items: center;">
-          <h3 style="font-size: 16px; color: #ffffff; font-weight: 700;">📊 পূর্বের পরীক্ষার রেকর্ড (ডিভাইস ক্যাশ):</h3>
+          <h3 style="font-size: 16px; font-weight: 700; color: #ffffff;">📊 পূর্ববর্তী পরীক্ষার ফলাফলসমূহ (এই ডিভাইসে):</h3>
           <button type="button" onclick="clearHistory()" style="background: none; border: none; color: var(--accent-rose); font-size: 12.5px; cursor: pointer;">হিস্ট্রি মুছুন</button>
         </div>
         <div class="history-list" id="history-list">
-          <!-- JS দিয়ে লোড হবে -->
+          <!-- ডাইনামিক হিস্ট্রি আইটেম -->
         </div>
       </div>
     </section>
 
-    <!-- ২. পরীক্ষা চলমান ভিউ (Exam Running View) -->
+    <!-- ২. এক্সাম ভিউ (পরীক্ষা চলাকালীন) -->
     <section id="view-exam" style="display: none; flex-direction: column; gap: 20px;">
-      <!-- স্টিকি এক্সাম কন্ট্রোল বার -->
+      <!-- স্টিকি কন্ট্রোল বার -->
       <div class="sticky-exam-bar">
-        <div class="timer-wrap">
-          <span class="timer-label">⏱️ অবশিষ্ট সময়:</span>
-          <span class="timer-clock" id="timer-display">২০:০০</span>
+        <div class="timer-badge">
+          <span>অবশিষ্ট সময়:</span>
+          <span class="timer-clock" id="timer-display">৩০:০০</span>
         </div>
         <div class="progress-info">
-          উত্তর সম্পন্ন: <span id="answered-count" style="color: var(--accent-blue); font-weight: 700;">০</span> / ২০
+          উত্তর প্রদান: <strong id="answered-count">০</strong> / ৩০
         </div>
         <button type="button" class="btn btn-success" onclick="confirmSubmit()" style="padding: 8px 18px; font-size: 14px;">
-          📤 পরীক্ষা জমা দিন
+          ✅ পরীক্ষা সমাপ্ত ও জমা দিন
         </button>
       </div>
 
-      <!-- প্রশ্ন প্যালেট / নেভিগেশন গ্রিড -->
+      <!-- নেভিগেশন প্যালেট -->
       <div class="palette-box">
         <div class="palette-title">
-          <span>🎯 প্রশ্ন তালিকা (দ্রুত জাম্প করুন):</span>
-          <span style="font-size: 12px; color: var(--text-muted); font-weight: normal;">সবুজ = উত্তর দেওয়া হয়েছে</span>
+          <span>প্রশ্ন নির্দেশিকা (Question Palette)</span>
+          <span style="font-size: 12px; color: var(--accent-blue);">নীল রং = উত্তর দেওয়া হয়েছে</span>
         </div>
         <div class="palette-grid" id="palette-grid">
-          <!-- JS দিয়ে লোড হবে -->
+          <!-- ডাইনামিক প্যালেট বাটন ১-৩০ -->
         </div>
       </div>
 
-      <!-- প্রশ্নাবলির কন্টেইনার -->
+      <!-- প্রশ্নাবলি কন্টেইনার -->
       <div id="questions-container" style="display: flex; flex-direction: column; gap: 16px;">
-        <!-- JS দিয়ে প্রশ্ন রেন্ডার হবে -->
+        <!-- ডাইনামিক প্রশ্ন কার্ডসমূহ -->
       </div>
 
-      <!-- নিচের জমা দিন বোতাম -->
-      <div style="text-align: center; margin: 20px 0;">
+      <!-- বটম সাবমিট বাটন -->
+      <div style="text-align: center; padding: 20px 0;">
         <button type="button" class="btn btn-success" onclick="confirmSubmit()" style="font-size: 16px; padding: 14px 36px;">
-          ✅ পরীক্ষা সম্পন্ন ও জমা দিন
+          ✅ সকল উত্তর সমাপ্ত — পরীক্ষা সাবমিট করুন
         </button>
       </div>
     </section>
 
-    <!-- ৩. ফলাফল ও পর্যালোচনা ভিউ (Result & Review View) -->
-    <section id="view-result" style="display: none; flex-direction: column; gap: 24px;">
-      <!-- রেজাল্ট কার্ড -->
+    <!-- ৩. রেজাল্ট ভিউ (ফলাফল ও পর্যালোচনা) -->
+    <section id="view-result" style="display: none; flex-direction: column; gap: 20px;">
       <div class="result-banner">
-        <div class="header-badge" style="background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.5); color: #34d399;">
-          🎉 মূল্যায়ন সমাপ্ত হয়েছে
-        </div>
+        <span class="header-badge" style="background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.4); color: #34d399;">
+          পরীক্ষা সফলভাবে সম্পন্ন হয়েছে 🎉
+        </span>
+        <h2 style="font-size: 24px; font-weight: 800; color: #ffffff;">ফলাফল ও মূল্যায়ন কার্ড</h2>
+
         <div class="score-circle">
           <span class="score-num" id="res-score">০</span>
-          <span class="score-total">/ ২০</span>
-        </div>
-        <div id="res-feedback" style="font-size: 20px; font-weight: 700; color: #ffffff;"></div>
-        <div class="stats-row">
-          <div class="stat-chip correct">সঠিক: <span id="res-correct">০</span>টি</div>
-          <div class="stat-chip wrong">ভুল: <span id="res-wrong">০</span>টি</div>
-          <div class="stat-chip unanswered">অনুত্তরিত: <span id="res-unanswered">০</span>টি</div>
-          <div class="stat-chip">সময়: <span id="res-time">০</span></div>
+          <span class="score-total">/ ৩০</span>
         </div>
 
-        <div style="display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; justify-content: center;">
+        <div style="font-size: 16px; font-weight: 600; color: #ffffff;" id="res-feedback">
+          চমৎকার পারফরম্যান্স!
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-chip correct">সঠিক: <span id="res-correct">০</span></div>
+          <div class="stat-chip wrong">ভুল: <span id="res-wrong">০</span></div>
+          <div class="stat-chip unanswered">অনুত্তরিত: <span id="res-unanswered">০</span></div>
+          <div class="stat-chip" style="color: #38bdf8;">সময় লেগেছে: <span id="res-time">০ মিনিট</span></div>
+        </div>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 12px;">
           <button type="button" class="btn btn-primary" onclick="retakeExam()">
             🔄 পুনরায় পরীক্ষা দিন
           </button>
           <button type="button" class="btn btn-outline" onclick="goToLobby()">
-            🏠 হোমে ফিরে যান
+            🏠 মূল ড্যাশবোর্ডে ফিরে যান
           </button>
         </div>
       </div>
 
-      <!-- প্রশ্নভিত্তিক বিশদ পর্যালোচনা (Review Answers) -->
-      <div style="border-bottom: 2px solid rgba(255, 255, 255, 0.08); padding-bottom: 8px;">
-        <h2 style="font-size: 19px; color: #ffffff; font-weight: 700;">
-          💡 সঠিক উত্তর ও বিস্তারিত ব্যাখ্যা (Question Review)
-        </h2>
-      </div>
+      <!-- উত্তরমালা ও বিস্তারিত ব্যাখ্যা -->
+      <div class="header-card" style="gap: 16px;">
+        <h3 style="font-size: 19px; font-weight: 800; color: #ffffff; display: flex; align-items: center; gap: 8px;">
+          <span>📝 উত্তরপত্র পর্যালোচনা ও সঠিক উত্তর বিশ্লেষণ</span>
+        </h3>
+        <p style="color: var(--text-muted); font-size: 14px;">
+          প্রতিটি প্রশ্নের সঠিক উত্তরের পাশাপাশি পাঠ্যবইয়ের সংশ্লিষ্ট পৃষ্ঠার উদ্ধৃতিসহ ব্যাখ্যা দেওয়া হয়েছে।
+        </p>
 
-      <div id="review-container" style="display: flex; flex-direction: column; gap: 16px;">
-        <!-- JS দিয়ে পর্যালোচনা কার্ড রেন্ডার হবে -->
+        <div id="review-container" style="display: flex; flex-direction: column; gap: 16px;">
+          <!-- ডাইনামিক রিভিউ কার্ডসমূহ -->
+        </div>
       </div>
     </section>
 
     <!-- ফুটার -->
     <footer class="footer">
-      <p>রাইদাহ অনলাইন এক্সাম পোর্টাল | radid.cyou</p>
-      <p>© ২০২৬ <a href="https://radid.cyou/">radid.cyou</a> • সর্বস্বত্ব সংরক্ষিত</p>
+      <div>রাইদাহ (Raidah) অনলাইন একাডেমি পোর্টাল • বাংলা ব্যাকরণ ও নির্মিতি (৭ম শ্রেণি)</div>
+      <div style="font-size: 12px; color: #64748b;">
+        বিকাশকারী: <a href="https://radid.cyou">radid.cyou</a> • এনসিটিবি প্রমিত পাঠ্যক্রম
+      </div>
     </footer>
-
   </main>
 
   <script>
-    // প্রশ্ন ডেটা
+    // প্রশ্ন ডেটা (৭ম শ্রেণি বাংলা ২য় পত্র - অধ্যায় ১০: শব্দার্থ)
     const questions = [
   {
     "id": 1,
-    "q": "সরণের আন্তর্জাতিক (SI) একক কোনটি?",
+    "topic": "বিপরীতার্থক শব্দ",
+    "page": "পৃষ্ঠা ৭৯",
+    "q": "‘উত্তম নিশ্চিন্তে চলে অধমের সাথে।’—বাক্যটিতে ‘উত্তম’-এর বিপরীতার্থক শব্দ কোনটি?",
     "opts": [
-      "ক) কিলোমিটার",
-      "খ) মিটার",
-      "গ) সেন্টিমিটার",
-      "ঘ) মিলিমিটার"
+      "ক) ভালো",
+      "খ) অধম",
+      "গ) মহৎ",
+      "ঘ) নিচু"
     ],
     "ans": 1,
-    "exp": "সরণ হলো নির্দিষ্ট দিকে বস্তুর অবস্থানের পরিবর্তন। আন্তর্জাতিক পদ্ধতিতে (SI) সরণ ও দূরত্বের একক হলো মিটার (m)।"
+    "exp": "পাঠ্যবইয়ের ৭৯ পৃষ্ঠা অনুযায়ী, ‘উত্তম’ শব্দের প্রমিত বিপরীতার্থক শব্দ হলো ‘অধম’।"
   },
   {
     "id": 2,
-    "q": "নির্দিষ্ট দিকে একক সময়ে বস্তুর অতিক্রান্ত দূরত্বকে কী বলে?",
+    "topic": "বিপরীতার্থক শব্দ",
+    "page": "পৃষ্ঠা ৭৯",
+    "q": "‘অধমর্ণ’ শব্দের বিপরীতার্থক শব্দ কোনটি?",
     "opts": [
-      "ক) দ্রুতি",
-      "খ) ত্বরণ",
-      "গ) বেগ",
-      "ঘ) মন্দন"
+      "ক) উত্তমর্ণ",
+      "খ) অধম",
+      "গ) মহাজন",
+      "ঘ) ঋণী"
     ],
-    "ans": 2,
-    "exp": "নির্দিষ্ট দিকে একক সময়ে বস্তুর সরণ বা অতিক্রান্ত দূরত্বকে বেগ (Velocity) বলা হয়। দিক নির্দিষ্ট না থাকলে তাকে দ্রুতি বলে।"
+    "ans": 0,
+    "exp": "পাঠ্যবইয়ের ৭৯ পৃষ্ঠা অনুযায়ী, যে ঋণ গ্রহণ করে সে অধমর্ণ (খাতক) এবং যিনি ঋণ দেন তিনি উত্তমর্ণ (মহাজন)। অতএব ‘অধমর্ণ’-এর বিপরীত ‘উত্তমর্ণ’।"
   },
   {
     "id": 3,
-    "q": "বৃত্তাকার পথে একবার সম্পূর্ণ ঘুরে আদি অবস্থানে ফিরে আসলে মোট সরণ কত হবে?",
+    "topic": "বিপরীতার্থক শব্দ",
+    "page": "পৃষ্ঠা ৭৯",
+    "q": "‘আবির্ভাব’ শব্দের বিপরীতার্থক শব্দ কোনটি?",
     "opts": [
-      "ক) পরিধির সমান",
-      "খ) ব্যাসার্ধের সমান",
-      "গ) শূন্য (০)",
-      "ঘ) ব্যাসের সমান"
+      "ক) অনুপস্থিতি",
+      "খ) নির্গমন",
+      "গ) তিরোভাব",
+      "ঘ) অন্ত"
     ],
     "ans": 2,
-    "exp": "যেহেতু বস্তুটির আদি অবস্থান ও শেষ অবস্থান একই বিন্দু, তাই তাদের মধ্যবর্তী কোনো সরলরৈখিক দূরত্ব নেই। ফলে মোট সরণ হবে শূন্য।"
+    "exp": "পাঠ্যবইয়ের ৭৯ পৃষ্ঠা অনুযায়ী, ‘আবির্ভাব’ শব্দের সঠিক বিপরীতার্থক শব্দ হলো ‘তিরোভাব’।"
   },
   {
     "id": 4,
-    "q": "যে ত্রিভুজের প্রত্যেকটি কোণ ৯০° অপেক্ষা কম, তাকে কী বলে?",
+    "topic": "বিপরীতার্থক শব্দ",
+    "page": "পৃষ্ঠা ৮০",
+    "q": "‘ক্ষয়িষ্ণু’ শব্দের বিপরীতার্থক শব্দ কোনটি?",
     "opts": [
-      "ক) সমকোণী ত্রিভুজ",
-      "খ) স্থূলকোণী ত্রিভুজ",
-      "গ) সূক্ষ্মকোণী ত্রিভুজ",
-      "ঘ) সরলকোণী ত্রিভুজ"
+      "ক) পুষ্ট",
+      "খ) বর্ধিষ্ণু",
+      "গ) ক্ষীয়মাণ",
+      "ঘ) বৃহৎ"
     ],
-    "ans": 2,
-    "exp": "যে কোণের পরিমাপ ৯০° অপেক্ষা কম তাকে সূক্ষ্মকোণ বলে। যে ত্রিভুজের তিনটি কোণই সূক্ষ্মকোণ, তাকে সূক্ষ্মকোণী ত্রিভুজ বলে।"
+    "ans": 1,
+    "exp": "পাঠ্যবইয়ের ৮০ পৃষ্ঠা অনুযায়ী, যা ক্রমশ ক্ষয় পাচ্ছে তা ক্ষয়িষ্ণু এবং যা ক্রমশ বাড়ছে তা বর্ধিষ্ণু। সুতরাং ‘ক্ষয়িষ্ণু’-এর বিপরীত ‘বর্ধিষ্ণু’।"
   },
   {
     "id": 5,
-    "q": "চতুর্ভুজের চার কোণের পরিমাপের সমষ্টি কত ডিগ্রি?",
+    "topic": "বিপরীতার্থক শব্দ",
+    "page": "পৃষ্ঠা ৮০",
+    "q": "‘জঙ্গম’ শব্দের বিপরীতার্থক শব্দ কী?",
     "opts": [
-      "ক) ১৮০°",
-      "খ) ২৭০°",
-      "গ) ৩৬০°",
-      "ঘ) ৫৪০°"
+      "ক) অস্থাবর",
+      "খ) স্থাবর",
+      "গ) সচল",
+      "ঘ) সরল"
     ],
-    "ans": 2,
-    "exp": "একটি কর্ণ দ্বারা চতুর্ভুজকে দুটি ত্রিভুজে ভাগ করা যায়। প্রতিটি ত্রিভুজের ১৮০° করে মোট কোণ ১৮০° × ২ = ৩৬০° বা ৪ সমকোণ।"
+    "ans": 1,
+    "exp": "পাঠ্যবইয়ের ৮০ পৃষ্ঠা অনুযায়ী, ‘জঙ্গম’ শব্দের অর্থ গতিশীল বা চলনশীল, যার বিপরীত শব্দ হলো ‘স্থাবর’ (অচল বা স্থির)।"
   },
   {
     "id": 6,
-    "q": "একটি গাড়ির বেগ প্রতি সেকেন্ডে ৩ মিটার/সেকেন্ড হারে বৃদ্ধি পেলে গাড়িটির ত্বরণ কত?",
+    "topic": "বিপরীতার্থক শব্দ",
+    "page": "পৃষ্ঠা ৮০",
+    "q": "‘মহার্ঘ’ শব্দের বিপরীতার্থক শব্দ কোনটি?",
     "opts": [
-      "ক) ৩ মিটার/সেকেন্ড²",
-      "খ) ৬ মিটার/সেকেন্ড²",
-      "গ) ৯ মিটার/সেকেন্ড²",
-      "ঘ) ১.৫ মিটার/সেকেন্ড²"
+      "ক) দুর্লভ",
+      "খ) অমূল্য",
+      "গ) সুলভ",
+      "ঘ) নীচ"
     ],
-    "ans": 0,
-    "exp": "সময়ের সাথে বেগ বৃদ্ধির হারকেই ত্বরণ বলে। এখানে প্রতি সেকেন্ডে বেগ বৃদ্ধির হার ৩ মি/সে, সুতরাং ত্বরণ ৩ মিটার/সেকেন্ড²।"
+    "ans": 2,
+    "exp": "পাঠ্যবইয়ের ৮০ পৃষ্ঠা অনুযায়ী, ‘মহার্ঘ’ শব্দের অর্থ অত্যধিক মূল্যবান বা দুর্মূল্য; এর বিপরীতার্থক শব্দ হলো ‘সুলভ’ বা ‘অল্পমূল্য’।"
   },
   {
     "id": 7,
-    "q": "পাঠ্যবই অনুযায়ী, রম্বসের বিপরীত কোণগুলো সর্বদা কেমন হয়?",
+    "topic": "বিপরীতার্থক শব্দ",
+    "page": "পৃষ্ঠা ৮০",
+    "q": "‘হলন্ত’ শব্দের বিপরীতার্থক শব্দ কোনটি?",
     "opts": [
-      "ক) অসমান",
-      "খ) পরস্পর সমান",
-      "গ) সমকোণ",
-      "ঘ) সরলকোণ"
+      "ক) ব্যঞ্জনান্ত",
+      "খ) অকারান্ত",
+      "গ) স্বরান্ত",
+      "ঘ) আকারান্ত"
     ],
     "ans": 1,
-    "exp": "রম্বস হলো এমন একটি সামান্তরিক যার সব বাহু সমান। সামান্তরিকের বৈশিষ্ট্য অনুযায়ী রম্বসের বিপরীত কোণগুলো পরস্পর সমান।"
+    "exp": "পাঠ্যবইয়ের ৮০ পৃষ্ঠা অনুযায়ী, ‘হলন্ত’ শব্দের বিপরীতার্থক শব্দ হলো ‘অকারান্ত’।"
   },
   {
     "id": 8,
-    "q": "২০ মিটার/সেকেন্ড বেগে চলন্ত একটি গাড়ি ৫ সেকেন্ডে কত দূরত্ব অতিক্রম করবে?",
+    "topic": "সমোচ্চারিত ভিন্নার্থক শব্দ",
+    "page": "পৃষ্ঠা ৮২",
+    "q": "‘অংস’ শব্দের অর্থ কী?",
     "opts": [
-      "ক) ৫০ মিটার",
-      "খ) ১০০ মিটার",
-      "গ) ১৫০ মিটার",
-      "ঘ) ২০০ মিটার"
+      "ক) ভাগ",
+      "খ) কাঁধ",
+      "গ) মূল্য",
+      "ঘ) অংশবিশেষ"
     ],
     "ans": 1,
-    "exp": "আমরা জানি, দূরত্ব (s) = বেগ (v) × সময় (t)। এখানে s = ২০ × ৫ = ১০০ মিটার।"
+    "exp": "পাঠ্যবইয়ের ৮২ পৃষ্ঠা অনুযায়ী, ‘অংস’ অর্থ কাঁধ এবং ‘অংশ’ অর্থ ভাগ।"
   },
   {
     "id": 9,
-    "q": "উদ্ভিদের সালোকসংশ্লেষণ প্রক্রিয়ায় বায়ুমণ্ডল থেকে প্রধান কাঁচামাল হিসেবে কোন গ্যাস গৃহীত হয়?",
+    "topic": "সমোচ্চারিত ভিন্নার্থক শব্দ",
+    "page": "পৃষ্ঠা ৮২",
+    "q": "‘অবিধান’ ও ‘অভিধান’ শব্দ দুটির সঠিক অর্থ যথাক্রমে কী?",
     "opts": [
-      "ক) অক্সিজেন",
-      "খ) নাইট্রোজেন",
-      "গ) কার্বন ডাই-অক্সাইড",
-      "ঘ) হাইড্রোজেন"
+      "ক) শব্দকোষ ও অনিয়ম",
+      "খ) অনিয়ম ও শব্দকোষ",
+      "গ) নিয়ম ও বই",
+      "ঘ) অভিধান ও ব্যাকরণ"
     ],
-    "ans": 2,
-    "exp": "উদ্ভিদ সালোকসংশ্লেষণ প্রক্রিয়ায় সূর্যালোক ও ক্লোরোফিলের উপস্থিতিতে পানি এবং বায়ুর কার্বন ডাই-অক্সাইড (CO₂) ব্যবহার করে শর্করা খাদ্য তৈরি করে।"
+    "ans": 1,
+    "exp": "পাঠ্যবইয়ের ৮২ পৃষ্ঠা অনুযায়ী, ‘অবিধান’ অর্থ অনিয়ম এবং ‘অভিধান’ অর্থ শব্দকোষ বা ডিকশনারি।"
   },
   {
     "id": 10,
-    "q": "উদ্ভিদের পাতা ও কচি কাণ্ডকে সবুজ দেখায় কোন রঞ্জক পদার্থের উপস্থিতির কারণে?",
+    "topic": "সমোচ্চারিত ভিন্নার্থক শব্দ",
+    "page": "পৃষ্ঠা ৮৩",
+    "q": "‘আসার’ শব্দের অর্থ কোনটি?",
     "opts": [
-      "ক) ক্রোমোপ্লাস্ট",
-      "খ) ক্লোরোফিল",
-      "গ) লিউকোপ্লাস্ট",
-      "ঘ) ক্যারোটিনয়েড"
+      "ক) মাসবিশেষ",
+      "খ) প্রবল বৃষ্টিপাত",
+      "গ) আগমন",
+      "ঘ) বর্ষাকাল"
     ],
     "ans": 1,
-    "exp": "উদ্ভিদের প্লাস্টিডে ক্লোরোফিল নামক সবুজ রঞ্জক পদার্থ থাকার কারণে পাতা ও কচি ডালপালা সবুজ দেখায়।"
+    "exp": "পাঠ্যবইয়ের ৮৩ পৃষ্ঠা অনুযায়ী, দন্ত্য-স যুক্ত ‘আসার’ অর্থ প্রবল বৃষ্টিপাত/জলবিন্দু এবং মূর্ধন্য-ষ যুক্ত ‘আষাঢ়’ হলো একটি বাংলা মাসবিশেষ।"
   },
   {
     "id": 11,
-    "q": "৩ : ৫ অনুপাতটির সমতুল অনুপাত কোনটি?",
+    "topic": "সমোচ্চারিত ভিন্নার্থক শব্দ",
+    "page": "পৃষ্ঠা ৮৩",
+    "q": "‘উপাধান’ শব্দের অর্থ কী?",
     "opts": [
-      "ক) ৫ : ৩",
-      "খ) ৬ : ১০",
-      "গ) ৯ : ২০",
-      "ঘ) ১৫ : ২০"
+      "ক) উপকরণ",
+      "খ) বালিশ",
+      "গ) আসবাব",
+      "ঘ) সামগ্রী"
     ],
     "ans": 1,
-    "exp": "অনুপাতের উভয় পদকে একই সংখ্যা (২) দিয়ে গুণ করলে পাই: (৩ × ২) : (৫ × ২) = ৬ : ১০। সুতরাং এটি একটি সমতুল অনুপাত।"
+    "exp": "পাঠ্যবইয়ের ৮৩ পৃষ্ঠা অনুযায়ী, ‘উপাদান’ অর্থ উপকরণ আর ‘উপাধান’ অর্থ বালিশ।"
   },
   {
     "id": 12,
-    "q": "১ কিলোমিটার (km) কত মিটারের (m) সমান?",
+    "topic": "সমোচ্চারিত ভিন্নার্থক শব্দ",
+    "page": "পৃষ্ঠা ৮৩",
+    "q": "‘কুজন’ এবং ‘কূজন’ শব্দযুগলের অর্থ যথাক্রমে কী?",
     "opts": [
-      "ক) ১০০ মিটার",
-      "খ) ৫০০ মিটার",
-      "গ) ১০০০ মিটার",
-      "ঘ) ১০,০০০ মিটার"
+      "ক) পাখির ডাক ও খারাপ ব্যক্তি",
+      "খ) খারাপ ব্যক্তি ও পাখির ডাক",
+      "গ) ভালো মানুষ ও সুর",
+      "ঘ) সুজন ও ধ্বনি"
     ],
-    "ans": 2,
-    "exp": "মেট্রিক পদ্ধতিতে 'কিলো' শব্দের অর্থ ১০০০ গুণ। সুতরাং ১ কিলোমিটার = ১০০০ মিটার।"
+    "ans": 1,
+    "exp": "পাঠ্যবইয়ের ৮৩ পৃষ্ঠা অনুযায়ী, হ্রস্ব-উ কারযুক্ত ‘কুজন’ অর্থ খারাপ ব্যক্তি/মন্দ লোক এবং দীর্ঘ-ঊ কারযুক্ত ‘কূজন’ অর্থ পাখির কলকাকলি বা ডাক।"
   },
   {
     "id": 13,
-    "q": "সুস্থ মানবদেহের স্বাভাবিক তাপমাত্রা কত ডিগ্রি ফারেনহাইট?",
+    "topic": "সমোচ্চারিত ভিন্নার্থক শব্দ",
+    "page": "পৃষ্ঠা ৮৩",
+    "q": "‘কপোল’ শব্দের অর্থ কোনটি?",
     "opts": [
-      "ক) ৯৬.৪°F",
-      "খ) ৯৮.৪°F",
-      "গ) ১০২.৪°F",
-      "ঘ) ১০৪.২°F"
+      "ক) ললাট",
+      "খ) মাথার খুলি",
+      "গ) গাল",
+      "ঘ) নয়ন"
     ],
-    "ans": 1,
-    "exp": "একজন সুস্থ মানুষের দেহের স্বাভাবিক তাপমাত্রা প্রায় ৯৮.৪° ডিগ্রি ফারেনহাইট (বা প্রায় ৩৬.৯° ডিগ্রি সেলসিয়াস)।"
+    "ans": 2,
+    "exp": "পাঠ্যবইয়ের ৮৩ পৃষ্ঠা অনুযায়ী, ‘কপোল’ অর্থ গাল এবং ‘কপাল’ অর্থ ললাট বা ভাগ্য।"
   },
   {
     "id": 14,
-    "q": "আলোর সরলরেখায় চলার প্রাকৃতিক ধর্মকে কী বলা হয়?",
+    "topic": "সমোচ্চারিত ভিন্নার্থক শব্দ",
+    "page": "পৃষ্ঠা ৮৪",
+    "q": "‘যতি’ ও ‘যতী’ শব্দ দুটির অর্থ যথাক্রমে কী?",
     "opts": [
-      "ক) আলোর প্রতিফলন",
-      "খ) আলোর সরলরৈখিক গতি",
-      "গ) আলোর প্রতিসরণ",
-      "ঘ) আলোর বিচ্ছুরণ"
+      "ক) বিরাম স্থান ও মুনি, সন্ন্যাসী",
+      "খ) সন্ন্যাসী ও বিরাম স্থান",
+      "গ) ধ্যান ও জ্ঞান",
+      "ঘ) বিরাম ও শ্বাস"
     ],
-    "ans": 1,
-    "exp": "স্বচ্ছ সমসত্ত্ব মাধ্যমে আলো সর্বদা সরলরেখায় চলে। আলোর এই ধর্মকে আলোর সরলরৈখিক গতি (Rectilinear Propagation of Light) বলে।"
+    "ans": 0,
+    "exp": "পাঠ্যবইয়ের ৮৪ পৃষ্ঠা অনুযায়ী, হ্রস্ব-ই কারযুক্ত ‘যতি’ অর্থ পাঠে থামার বা বিরাম স্থান এবং দীর্ঘ-ঈ কারযুক্ত ‘যতী’ অর্থ মুনি, তপস্বী বা সন্ন্যাসী।"
   },
   {
     "id": 15,
-    "q": "যে সরলযন্ত্রে ভার ও প্রযুক্ত বলের মাঝে ফালক্রাম অবস্থান করে, সেটি কোন শ্রেণির লিভার?",
+    "topic": "সমোচ্চারিত ভিন্নার্থক শব্দ",
+    "page": "পৃষ্ঠা ৮৪",
+    "q": "‘সর্গ’ শব্দের অর্থ কী?",
     "opts": [
-      "ক) প্রথম শ্রেণির লিভার",
-      "খ) দ্বিতীয় শ্রেণির লিভার",
-      "গ) তৃতীয় শ্রেণির লিভার",
-      "ঘ) চক্র ও অক্ষদণ্ড"
+      "ক) দেবলোক",
+      "খ) অধ্যায়, পরিচ্ছেদ",
+      "গ) স্বর্গলোক",
+      "ঘ) সূচি"
     ],
-    "ans": 0,
-    "exp": "প্রথম শ্রেণির লিভারে ফালক্রামটি প্রযুক্ত বল ও ভারের মাঝামাঝি থাকে (যেমন: কাঁচি, প্লায়ার্স, ঢেঁকি ইত্যাদি)।"
+    "ans": 1,
+    "exp": "পাঠ্যবইয়ের ৮৪ পৃষ্ঠা অনুযায়ী, ‘সর্গ’ অর্থ গ্রন্থের অধ্যায় বা পরিচ্ছেদ আর ব-ফলা যুক্ত ‘স্বর্গ’ অর্থ দেবলোক বা বেহেশত।"
   },
   {
     "id": 16,
-    "q": "একটি সমকোণী ত্রিভুজের সমকোণ ছাড়া অপর কোণ দুটি সর্বদা কী ধরনের কোণ?",
+    "topic": "এক কথায় প্রকাশ",
+    "page": "পৃষ্ঠা ৮৫",
+    "q": "‘একাধিক পদ বা উপবাক্যকে একটি শব্দে প্রকাশ করা হলে, তাকে বাক্য সংক্ষেপণ বলে।’—সংজ্ঞাটি কারা দিয়েছেন?",
     "opts": [
-      "ক) সূক্ষ্মকোণ",
-      "খ) স্থূলকোণ",
-      "গ) সরলকোণ",
-      "ঘ) প্রবৃদ্ধ কোণ"
+      "ক) ড. মুহম্মদ শহীদুল্লাহ্",
+      "খ) সুনীতিকুমার চট্টোপাধ্যায়",
+      "গ) মুনীর চৌধুরী ও মোফাজ্জল হায়দার চৌধুরী",
+      "ঘ) সুকুমার সেন"
     ],
-    "ans": 0,
-    "exp": "ত্রিভুজের তিন কোণের সমষ্টি ১৮০°। একটি কোণ সমকোণ (৯০°) হলে বাকি দুটি কোণের যোগফল ৯০° হবে, অর্থাৎ দুটি কোণই অবশ্যই সূক্ষ্মকোণ (< ৯০°)।"
+    "ans": 2,
+    "exp": "পাঠ্যবইয়ের ৮৫ পৃষ্ঠায় মুনীর চৌধুরী ও মোফাজ্জল হায়দার চৌধুরী রচিত ব্যাকরণ অনুযায়ী বাক্য সংক্ষেপণের এই প্রমিত সংজ্ঞাটি উদ্ধৃত হয়েছে।"
   },
   {
     "id": 17,
-    "q": "জীবজগতের আধুনিক শ্রেণিবিন্যাসে সবচেয়ে বড় ও সর্বোচ্চ ধাপ বা একক কোনটি?",
+    "topic": "এক কথায় প্রকাশ",
+    "page": "পৃষ্ঠা ৮৫",
+    "q": "‘দিনের শেষ ভাগ’-কে এক কথায় কী বলে?",
     "opts": [
-      "ক) প্রজাতি",
-      "খ) গণ",
-      "গ) রাজ্য বা জগৎ (Kingdom)",
-      "ঘ) পর্ব"
+      "ক) পূর্বাহ্ন",
+      "খ) মধ্যাহ্ন",
+      "গ) অপরাহ্ণ",
+      "ঘ) সায়াহ্ন"
     ],
     "ans": 2,
-    "exp": "জীবজগতের শ্রেণিবিন্যাসের সর্বোচ্চ বা বৃহত্তম ধাপ হলো রাজ্য বা জগৎ (Kingdom), আর সর্বনিম্ন বা মূল একক হলো প্রজাতি (Species)।"
+    "exp": "পাঠ্যবইয়ের ৮৫ পৃষ্ঠা অনুযায়ী, দিনের প্রথম ভাগ ‘পূর্বাহ্ন’, দিনের মধ্যভাগ ‘মধ্যাহ্ন’ এবং দিনের শেষ ভাগ ‘অপরাহ্ণ’।"
   },
   {
     "id": 18,
-    "q": "একটি স্থির মোটরসাইকেল চলা শুরু করে ৪ সেকেন্ডে ১২ মিটার/সেকেন্ড বেগ অর্জন করলে ত্বরণ কত?",
+    "topic": "এক কথায় প্রকাশ",
+    "page": "পৃষ্ঠা ৮৬",
+    "q": "আভিধানিক শব্দের সাহায্যে বাক্য সংকোচনের ক্ষেত্রে ‘হরিণের চামড়া’-কে কী বলে?",
     "opts": [
-      "ক) ২ মিটার/সেকেন্ড²",
-      "খ) ৩ মিটার/সেকেন্ড²",
-      "গ) ৪ মিটার/সেকেন্ড²",
-      "ঘ) ৬ মিটার/সেকেন্ড²"
+      "ক) কেকা",
+      "খ) অজিন",
+      "গ) শিঞ্জন",
+      "ঘ) চর্ম"
     ],
     "ans": 1,
-    "exp": "ত্বরণ = (শেষ বেগ - আদি বেগ) / সময় = (১২ - ০) / ৪ = ৩ মিটার/সেকেন্ড²।"
+    "exp": "পাঠ্যবইয়ের ৮৬ পৃষ্ঠা অনুযায়ী, হরিণের চামড়ার এক কথায় প্রকাশ হলো ‘অজিন’।"
   },
   {
     "id": 19,
-    "q": "বায়ুমণ্ডলে কোন গ্যাসের পরিমাণ শতকরা হিসেবে সবচেয়ে বেশি?",
+    "topic": "এক কথায় প্রকাশ",
+    "page": "পৃষ্ঠা ৮৬",
+    "q": "‘অলংকারের ঝংকার’-এর এক কথায় প্রকাশ কোনটি?",
     "opts": [
-      "ক) অক্সিজেন",
-      "খ) কার্বন ডাই-অক্সাইড",
-      "গ) নাইট্রোজেন",
-      "ঘ) আর্গন"
+      "ক) কেকা",
+      "খ) অজিন",
+      "গ) শিঞ্জন",
+      "ঘ) নিক্বণ"
     ],
     "ans": 2,
-    "exp": "বায়ুমণ্ডলে নাইট্রোজেন গ্যাসের পরিমাণ প্রায় ৭৮.০৮%, অক্সিজেন প্রায় ২০.৯৫% এবং কার্বন ডাই-অক্সাইড প্রায় ০.০৪%।"
+    "exp": "পাঠ্যবইয়ের ৮৬ পৃষ্ঠা অনুযায়ী, নূপুর বা অলংকারের মিষ্টি ঝংকারকে ‘শিঞ্জন’ বলে (আর বীণার ধ্বনি হলো নিক্বণ)।"
   },
   {
     "id": 20,
-    "q": "টর্চলাইটে ব্যাটারির সঞ্চিত রাসায়নিক শক্তি কোন শক্তিতে রূপান্তরিত হয়?",
+    "topic": "এক কথায় প্রকাশ",
+    "page": "পৃষ্ঠা ৮৬",
+    "q": "‘ঈষৎ আমিষ গন্ধ যার’—এক কথায় কী হবে?",
     "opts": [
-      "ক) শব্দ শক্তি",
-      "খ) আলোক ও তাপ শক্তি",
-      "গ) নিউক্লীয় শক্তি",
-      "ঘ) চৌম্বক শক্তি"
+      "ক) আঁষটে",
+      "খ) কষাটে",
+      "গ) অকালপক্ব",
+      "ঘ) নশ্বর"
+    ],
+    "ans": 0,
+    "exp": "পাঠ্যবইয়ের ৮৬ পৃষ্ঠা অনুযায়ী, ঈষৎ আমিষ গন্ধযুক্ত বস্তুকে এক কথায় ‘আঁষটে’ বলা হয়।"
+  },
+  {
+    "id": 21,
+    "topic": "এক কথায় প্রকাশ",
+    "page": "পৃষ্ঠা ৮৭",
+    "q": "‘যে গাছে ফল ধরে, কিন্তু ফুল ধরে না’—তাকে কী বলে?",
+    "opts": [
+      "ক) পরগাছা",
+      "খ) বনস্পতি",
+      "গ) গুল্ম",
+      "ঘ) বৃক্ষ"
     ],
     "ans": 1,
-    "exp": "টর্চলাইট জ্বালালে ব্যাটারির রাসায়নিক শক্তি প্রথমে বিদ্যুৎ শক্তিতে এবং পরবর্তীতে বাল্বের মাধ্যমে আলোক ও তাপ শক্তিতে রূপান্তরিত হয়।"
+    "exp": "পাঠ্যবইয়ের ৮৭ পৃষ্ঠা অনুযায়ী, যেসব গাছে ফুল না হয়ে সরাসরি ফল উৎপন্ন হয়, তাদেরকে ‘বনস্পতি’ বলে (যেমন ডুমুর, বট)।"
+  },
+  {
+    "id": 22,
+    "topic": "এক কথায় প্রকাশ",
+    "page": "পৃষ্ঠা ৮৭",
+    "q": "‘যে ভবিষ্যৎ না ভেবেই কাজ করে’—এক কথায় প্রকাশ করলে কী হয়?",
+    "opts": [
+      "ক) অবিমৃষ্যকারী",
+      "খ) প্রত্যুৎপন্নমতি",
+      "গ) হাতুড়ে",
+      "ঘ) বর্ণচোরা"
+    ],
+    "ans": 0,
+    "exp": "পাঠ্যবইয়ের ৮৭ পৃষ্ঠা অনুযায়ী, যে ভবিষ্যৎ পরিণাম চিন্তা না করে হুট করে কাজ করে ফেলে, তাকে ‘অবিমৃষ্যকারী’ বলা হয়।"
+  },
+  {
+    "id": 23,
+    "topic": "এক কথায় প্রকাশ",
+    "page": "পৃষ্ঠা ৮৭",
+    "q": "‘হনন করার ইচ্ছা’—এক কথায় কী?",
+    "opts": [
+      "ক) জিগীষা",
+      "খ) জিজীবিষা",
+      "গ) জিঘাংসা",
+      "ঘ) তিতীর্ষা"
+    ],
+    "ans": 2,
+    "exp": "পাঠ্যবইয়ের ৮৭ পৃষ্ঠা অনুযায়ী, বেঁচে থাকার ইচ্ছা ‘জিজীবিষা’, জয় করার ইচ্ছা ‘জিগীষা’, আর হত্যা বা হনন করার ইচ্ছা হলো ‘জিঘাংসা’।"
+  },
+  {
+    "id": 24,
+    "topic": "বাগধারা",
+    "page": "পৃষ্ঠা ৮৯",
+    "q": "‘বাগধারা’ শব্দের আক্ষরিক অর্থ কী?",
+    "opts": [
+      "ক) শব্দের মূল অর্থ",
+      "খ) কথা বলার বিশেষ ঢং বা রীতি",
+      "গ) বাক্য সংকোচন",
+      "ঘ) অলংকারের ঝংকার"
+    ],
+    "ans": 1,
+    "exp": "পাঠ্যবইয়ের ৮৯ পৃষ্ঠা অনুযায়ী, ‘বাগধারা’ কথাটির আক্ষরিক অর্থ হলো কথা বলার বিশেষ ঢং বা বিশিষ্ট রীতি।"
+  },
+  {
+    "id": 25,
+    "topic": "বাগধারা",
+    "page": "পৃষ্ঠা ৮৯",
+    "q": "‘তাসের ঘর’ বাগধারাটির অর্থ কী?",
+    "opts": [
+      "ক) তাস দ্বারা নির্মিত ঘর",
+      "খ) ক্ষণস্থায়ী",
+      "গ) গলাধাক্কা",
+      "ঘ) আজগুবি গল্প"
+    ],
+    "ans": 1,
+    "exp": "পাঠ্যবইয়ের ৮৯ পৃষ্ঠা অনুযায়ী, ‘তাসের ঘর’ বাগধারাটির প্রচলিত অর্থ ‘ক্ষণস্থায়ী’ বস্তু বা ব্যবস্থা।"
+  },
+  {
+    "id": 26,
+    "topic": "বাগধারা",
+    "page": "পৃষ্ঠা ৮৯",
+    "q": "‘আক্কেল সেলামি’ বাগধারাটির সঠিক অর্থ কোনটি?",
+    "opts": [
+      "ক) সুচতুর ব্যক্তি",
+      "খ) বোকামির দণ্ড",
+      "গ) নিষ্ফল আবেদন",
+      "ঘ) অমিতব্যয়ী"
+    ],
+    "ans": 1,
+    "exp": "পাঠ্যবইয়ের ৮৯ পৃষ্ঠা অনুযায়ী, নিজের নির্বুদ্ধিতা বা বোকামির খেসারতকে বলা হয় ‘আক্কেল সেলামি’ (বোকামির দণ্ড)।"
+  },
+  {
+    "id": 27,
+    "topic": "বাগধারা",
+    "page": "পৃষ্ঠা ৯০",
+    "q": "‘খয়ের খাঁ’ বাগধারাটির অর্থ কী?",
+    "opts": [
+      "ক) অলস",
+      "খ) চাটুকার",
+      "গ) অকালপক্ব",
+      "ঘ) স্পষ্টভাষী"
+    ],
+    "ans": 1,
+    "exp": "পাঠ্যবইয়ের ৯০ পৃষ্ঠা অনুযায়ী, পরের তোষামোদ বা তৈলমর্দনকারী ব্যক্তিকে বলা হয় ‘খয়ের খাঁ’ বা চাটুকার।"
+  },
+  {
+    "id": 28,
+    "topic": "বাগধারা",
+    "page": "পৃষ্ঠা ৯০",
+    "q": "‘ঠোঁট কাটা’ বলতে কী বোঝায়?",
+    "opts": [
+      "ক) স্পষ্টভাষী",
+      "খ) অপ্রিয়",
+      "গ) স্তম্ভিত হওয়া",
+      "ঘ) চৈতন্যোদয় হওয়া"
+    ],
+    "ans": 0,
+    "exp": "পাঠ্যবইয়ের ৯০ পৃষ্ঠা অনুযায়ী, যে ব্যক্তি অপ্রিয় হলেও মুখের ওপর স্পষ্ট কথা বলে তাকে ‘ঠোঁট কাটা’ বা স্পষ্টভাষী বলা হয়।"
+  },
+  {
+    "id": 29,
+    "topic": "বাগধারা",
+    "page": "পৃষ্ঠা ৯০",
+    "q": "‘বকধার্মিক’ বা ‘বিড়াল তপস্বী’ বাগধারার অর্থ কী?",
+    "opts": [
+      "ক) বড় রকমের চুরি",
+      "খ) সুসময়ের বন্ধু",
+      "গ) ভণ্ড সাধু",
+      "ঘ) ঘনিষ্ঠতা"
+    ],
+    "ans": 2,
+    "exp": "পাঠ্যবইয়ের ৯০ পৃষ্ঠা অনুযায়ী, বাইরে ধর্মের ভান করে ভেতরে অসৎ উদ্দেশ্য পোষণকারী ব্যক্তিকে ‘বকধার্মিক’ বা ‘বিড়াল তপস্বী’ (ভণ্ড সাধু) বলা হয়।"
+  },
+  {
+    "id": 30,
+    "topic": "বাগধারা",
+    "page": "পৃষ্ঠা ৯১",
+    "q": "‘লেফাফাদুরস্ত’ বাগধারাটির সঠিক অর্থ কোনটি?",
+    "opts": [
+      "ক) উভয় সংকট",
+      "খ) অনিষ্টে ইষ্ট লাভ",
+      "গ) বাইরের ঠাট বজায় রেখে চলেন যিনি",
+      "ঘ) সর্বগ্রাসী ক্ষমতাসীন ব্যক্তি"
+    ],
+    "ans": 2,
+    "exp": "পাঠ্যবইয়ের ৯১ পৃষ্ঠা অনুযায়ী, ভেতরে শূন্যতা থাকলেও বাইরে যিনি কেতাদুরস্ত বা ফিটফাট ভাব বজায় রাখেন তাকে ‘লেফাফাদুরস্ত’ (বাইরের ঠাট বজায় রেখে চলেন যিনি) বলা হয়।"
   }
 ];
     const TOTAL_QUESTIONS = questions.length;
-    const EXAM_DURATION_MINUTES = 20;
+    const EXAM_DURATION_MINUTES = 30;
 
     const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
     function toBnNum(num) {
@@ -1016,8 +1214,8 @@
     let examStartTime = null;
 
     // লোকাল স্টোরেজ কি
-    const CACHE_KEY_ACTIVE = 'raidah_exam_active';
-    const CACHE_KEY_HISTORY = 'raidah_exam_history';
+    const CACHE_KEY_ACTIVE = 'raidah_exam_active_v2';
+    const CACHE_KEY_HISTORY = 'raidah_exam_history_v2';
 
     // ১. ইনিশিয়ালাইজেশন
     window.addEventListener('DOMContentLoaded', () => {
@@ -1034,7 +1232,7 @@
       checkActiveExam();
     });
 
-    // গ্লোবাল ফাংশন বাইন্ডিং
+    // গ্লোবাল ফাংশন বাইন্ডিং (যাতে যেকোনো উপায়ে ক্লিক করলে নিশ্চিতভাবে কাজ করে)
     window.startExam = startExam;
     window.resumeExam = resumeExam;
     window.selectAnswer = selectAnswer;
@@ -1175,9 +1373,12 @@
         html += `
           <article class="q-card" id="q-card-${q.id}">
             <div class="q-head">
-              <div class="q-title">
-                <span class="q-num">${toBnNum(idx+1)}.</span>
-                ${q.q}
+              <div>
+                <span class="q-topic-badge">${q.topic} • ${q.page}</span>
+                <div class="q-title">
+                  <span class="q-num">${toBnNum(idx+1)}.</span>
+                  ${q.q}
+                </div>
               </div>
               <span class="q-badge">মান: ১</span>
             </div>
@@ -1259,7 +1460,7 @@
 
         if (timeRemaining <= 0) {
           clearInterval(timerInterval);
-          alert('পরীক্ষার নির্ধারিত ২০ মিনিট সময় সমাপ্ত হয়েছে! আপনার উত্তরপত্র স্বয়ংক্রিয়ভাবে জমা নেওয়া হচ্ছে।');
+          alert('পরীক্ষার নির্ধারিত ৩০ মিনিট সময় সমাপ্ত হয়েছে! আপনার উত্তরপত্র স্বয়ংক্রিয়ভাবে জমা নেওয়া হচ্ছে।');
           submitExam();
         }
       }, 1000);
@@ -1405,9 +1606,12 @@
         html += `
           <article class="q-card" style="border-left: 4px solid ${isCorrect ? '#10b981' : (isAnswered ? '#f43f5e' : '#94a3b8')};">
             <div class="q-head">
-              <div class="q-title">
-                <span class="q-num">${toBnNum(idx+1)}.</span>
-                ${q.q}
+              <div>
+                <span class="q-topic-badge">${q.topic} • ${q.page}</span>
+                <div class="q-title">
+                  <span class="q-num">${toBnNum(idx+1)}.</span>
+                  ${q.q}
+                </div>
               </div>
               <span class="q-badge" style="color: ${isCorrect ? '#34d399' : (isAnswered ? '#f43f5e' : '#94a3b8')}; font-weight:700;">
                 ${isCorrect ? '✅ সঠিক (+১)' : (isAnswered ? '❌ ভুল (০)' : '⚪ অনুত্তরিত')}
