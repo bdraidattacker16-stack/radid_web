@@ -11,7 +11,7 @@
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; object-src 'none'; base-uri 'self';" />
   <link rel="canonical" href="https://radid.cyou/raidah/" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 
@@ -650,7 +650,7 @@
           এই পরীক্ষায় মোট ২০টি বহু-নির্বাচনী প্রশ্ন রয়েছে। প্রতিটি প্রশ্নের মান ১। পরীক্ষা শুরু করলে লাইভ টাইমার চালু হবে এবং তোমার উত্তরগুলো স্বয়ংক্রিয়ভাবে ডিভাইসে সংরক্ষিত থাকবে।
         </p>
         <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-          <button type="button" class="btn btn-primary" onclick="startExam()" style="font-size: 16px; padding: 14px 32px;">
+          <button type="button" id="start-exam-btn" class="btn btn-primary" onclick="startExam()" style="font-size: 16px; padding: 14px 32px;">
             🚀 পরীক্ষা শুরু করুন
           </button>
         </div>
@@ -1021,9 +1021,30 @@
 
     // ১. ইনিশিয়ালাইজেশন
     window.addEventListener('DOMContentLoaded', () => {
+      // বাটন ইভেন্ট লিসেনার
+      const startBtn = document.getElementById('start-exam-btn');
+      if (startBtn) {
+        startBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          startExam();
+        });
+      }
+
       renderHistory();
       checkActiveExam();
     });
+
+    // গ্লোবাল ফাংশন বাইন্ডিং
+    window.startExam = startExam;
+    window.resumeExam = resumeExam;
+    window.selectAnswer = selectAnswer;
+    window.confirmSubmit = confirmSubmit;
+    window.submitExam = submitExam;
+    window.showResults = showResults;
+    window.retakeExam = retakeExam;
+    window.goToLobby = goToLobby;
+    window.clearHistory = clearHistory;
+    window.viewHistoryItem = viewHistoryItem;
 
     // ২. হিস্ট্রি রেন্ডার
     function renderHistory() {
