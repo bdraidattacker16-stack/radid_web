@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ষষ্ঠ শ্রেণি — বিজ্ঞান: ১০ম অধ্যায় (গতি সংক্রান্ত গাণিতিক প্রশ্নাবলি) | radid.cyou</title>
-  <meta name="title" content="ষষ্ঠ শ্রেণি — বিজ্ঞান: ১০ম অধ্যায় (গতি সংক্রান্ত গাণিতিক প্রশ্নাবলি) | radid.cyou" />
-  <meta name="description" content="ষষ্ঠ শ্রেণির বিজ্ঞান ১০ম অধ্যায় (গতি): দূরত্ব, সরণ, বেগ, ত্বরণ ও বেগ হ্রাসের হার সংক্রান্ত ১৫টি গুরুত্বপূর্ণ গাণিতিক সমস্যাবলি।" />
+  <title>ষষ্ঠ শ্রেণি — বিজ্ঞান: ১০ম অধ্যায় (গতি সংক্রান্ত গাণিতিক প্রশ্ন ও উত্তর) | radid.cyou</title>
+  <meta name="title" content="ষষ্ঠ শ্রেণি — বিজ্ঞান: ১০ম অধ্যায় (গতি সংক্রান্ত গাণিতিক প্রশ্ন ও উত্তর) | radid.cyou" />
+  <meta name="description" content="ষষ্ঠ শ্রেণির বিজ্ঞান ১০ম অধ্যায় (গতি): দূরত্ব, সরণ, বেগ, ত্বরণ ও বেগ হ্রাসের হার সংক্রান্ত ১৫টি গুরুত্বপূর্ণ গাণিতিক প্রশ্ন ও পূর্ণাঙ্গ সমাধান।" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0a0e17" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; object-src 'none'; base-uri 'self';" />
   <link rel="canonical" href="https://radid.cyou/chapter10/" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 
@@ -63,7 +63,7 @@
       height: 100vh;
       background: 
         radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.06) 0%, transparent 45%),
         radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.04) 0%, transparent 55%);
       pointer-events: none;
       z-index: 0;
@@ -130,7 +130,7 @@
     }
 
     .page-title span {
-      background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+      background: linear-gradient(135deg, #38bdf8 0%, #10b981 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -152,17 +152,44 @@
     }
 
     .meta-pill.highlight {
-      background: rgba(56, 189, 248, 0.12);
-      border-color: rgba(56, 189, 248, 0.35);
-      color: var(--accent-blue);
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.38);
+      color: #34d399;
       font-weight: 600;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-action:hover {
+      background: rgba(56, 189, 248, 0.22);
+      transform: translateY(-1px);
     }
 
     /* সেকশন কার্ড */
     .section-wrap {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
 
     .sec-head {
@@ -190,15 +217,14 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(217, 119, 6, 0.3));
-      border: 1px solid rgba(245, 158, 11, 0.5);
-      color: #fbbf24;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.28));
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34d399;
       padding: 3px 12px;
       border-radius: 9999px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       letter-spacing: 0.2px;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.15);
     }
 
     /* প্রশ্ন কাউন্টার ব্যাজ */
@@ -228,7 +254,6 @@
 
     .cq-box:hover {
       border-color: rgba(56, 189, 248, 0.25);
-      transform: translateY(-1px);
     }
 
     .cq-header {
@@ -246,13 +271,82 @@
       color: #ffffff;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topic-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 2px 9px;
+      border-radius: 6px;
     }
 
     .stem-desc {
-      color: #e2e8f0;
+      color: #f1f5f9;
       line-height: 1.75;
-      font-size: 15.5px;
+      font-size: 15.8px;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    /* সমাধান বক্স */
+    .solution-box {
+      background: rgba(16, 185, 129, 0.05);
+      border: 1px solid rgba(16, 185, 129, 0.24);
+      border-left: 4px solid var(--accent-emerald);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .solution-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sol-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #34d399;
+      letter-spacing: 0.2px;
+    }
+
+    .sol-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      color: #cbd5e1;
+      font-size: 14.8px;
+      line-height: 1.7;
+    }
+
+    .sol-steps strong {
+      color: #f8fafc;
+    }
+
+    .sol-answer {
+      margin-top: 4px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 14.8px;
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    .sol-answer strong {
+      color: #34d399;
     }
 
     /* ফুটার */
@@ -286,7 +380,7 @@
         padding: 0 !important;
       }
 
-      .ambient-bg, .ambient-grid {
+      .ambient-bg, .ambient-grid, .actions-row {
         display: none !important;
       }
 
@@ -299,12 +393,24 @@
         margin-bottom: 12px !important;
       }
 
-      .page-title, .sec-title, .cq-title {
+      .page-title, .sec-title, .cq-title, .sol-steps strong, .sol-answer strong {
         color: #000 !important;
       }
 
-      .stem-desc {
+      .stem-desc, .sol-steps {
         color: #111 !important;
+      }
+
+      .solution-box {
+        background: #f8fafc !important;
+        border: 1px solid #94a3b8 !important;
+        border-left: 4px solid #059669 !important;
+      }
+
+      .sol-answer {
+        background: #ecfdf5 !important;
+        border: 1px solid #10b981 !important;
+        color: #065f46 !important;
       }
     }
   </style>
@@ -320,175 +426,454 @@
     <!-- শীর্ষ হেডার -->
     <header class="header-card">
       <div class="header-badge">🔬 ষষ্ঠ শ্রেণি — বিজ্ঞান: ১০ম অধ্যায় (গতি)</div>
-      <h1 class="page-title">গতি: <span>গাণিতিক সমস্যাবলি</span></h1>
+      <h1 class="page-title">গতি: <span>গাণিতিক প্রশ্ন ও পূর্ণাঙ্গ সমাধান</span></h1>
       
       <div class="meta-pills">
         <span class="meta-pill">শ্রেণি: ষষ্ঠ</span>
         <span class="meta-pill">বিষয়: বিজ্ঞান (১০ম অধ্যায়)</span>
-        <span class="meta-pill highlight">✨ মোট ১৫টি গাণিতিক প্রশ্ন</span>
-        <span class="meta-pill">দূরত্ব, সরণ, বেগ ও ত্বরণ</span>
+        <span class="meta-pill highlight">✅ মোট ১৫টি প্রশ্ন ও সমাধান</span>
+        <span class="meta-pill">দূরত্ব, সরণ, বেগ, ত্বরণ ও বেগ হ্রাসের হার</span>
         <span class="meta-pill">NCTB কারিকুলাম ২০২৬</span>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" class="btn-action" onclick="window.print()">
+          🖨️ প্রিন্ট / Save PDF
+        </button>
       </div>
     </header>
 
-    <!-- ==================== গাণিতিক প্রশ্নাবলি সেকশন ==================== -->
+    <!-- ==================== গাণিতিক প্রশ্ন ও উত্তর সেকশন ==================== -->
     <section id="sec-questions" class="section-wrap">
       <div class="sec-head">
         <h2 class="sec-title">
-          📝 গাণিতিক প্রশ্নাবলি
-          <span class="cq-highlight-chip">মোট ১৫টি</span>
+          📝 গাণিতিক প্রশ্নাবলি ও সমাধান
+          <span class="cq-highlight-chip">মোট ১৫টি (উত্তরসহ)</span>
         </h2>
       </div>
 
-      <!-- ১ নং প্রশ্ন -->
-      <article class="cq-box math-card" id="q-1" data-search="১ একটি সাইকেল আরোহী সোজা উত্তর দিকে ১০ সেকেন্ডে ৫০ মিটার দূরত্ব অতিক্রম করে। তার বেগ কত?">
+      <!-- ১ নং প্রশ্ন ও সমাধান -->
+      <article class="cq-box math-card" id="q-1">
         <div class="cq-header">
-          <div class="cq-title">১ নং প্রশ্ন</div>
+          <div class="cq-title">
+            <span>১ নং প্রশ্ন</span>
+            <span class="topic-tag">বেগ নির্ণয়</span>
+          </div>
           <span class="cq-counter-badge">প্রশ্ন ১ / ১৫</span>
         </div>
         <p class="stem-desc">
           একটি সাইকেল আরোহী সোজা উত্তর দিকে ১০ সেকেন্ডে ৫০ মিটার দূরত্ব অতিক্রম করে। তার বেগ কত?
         </p>
+        <div class="solution-box">
+          <div class="solution-head">
+            <span class="sol-badge">💡 সমাধান</span>
+          </div>
+          <div class="sol-steps">
+            <div class="sol-step"><strong>দেওয়া আছে:</strong></div>
+            <div class="sol-step">অতিক্রান্ত দূরত্ব (নির্দিষ্ট উত্তর দিকে) = ৫০ মিটার</div>
+            <div class="sol-step">সময় = ১০ সেকেন্ড</div>
+            <div class="sol-step"><strong>আমরা জানি,</strong> বেগ = অতিক্রান্ত দূরত্ব (নির্দিষ্ট দিকে) ÷ সময়</div>
+            <div class="sol-step">∴ বেগ = ৫০ ÷ ১০ = ৫ মিটার/সেকেন্ড</div>
+          </div>
+          <div class="sol-answer">
+            <strong>✅ উত্তর:</strong> সাইকেল আরোহীর বেগ ৫ মিটার/সেকেন্ড (উত্তর দিকে)।
+          </div>
+        </div>
       </article>
-      <!-- ২ নং প্রশ্ন -->
-      <article class="cq-box math-card" id="q-2" data-search="২ সজীব বাড়ি থেকে সোজা রাস্তায় হেঁটে ৪ মিনিটে ৪৮০ মিটার দূরের স্কুলে পৌঁছাল। তার বেগ মিটার/সেকেন্ড এককে নির্ণয় করো।">
+      <!-- ২ নং প্রশ্ন ও সমাধান -->
+      <article class="cq-box math-card" id="q-2">
         <div class="cq-header">
-          <div class="cq-title">২ নং প্রশ্ন</div>
+          <div class="cq-title">
+            <span>২ নং প্রশ্ন</span>
+            <span class="topic-tag">একক রূপান্তর ও বেগ</span>
+          </div>
           <span class="cq-counter-badge">প্রশ্ন ২ / ১৫</span>
         </div>
         <p class="stem-desc">
           সজীব বাড়ি থেকে সোজা রাস্তায় হেঁটে ৪ মিনিটে ৪৮০ মিটার দূরের স্কুলে পৌঁছাল। তার বেগ মিটার/সেকেন্ড এককে নির্ণয় করো।
         </p>
+        <div class="solution-box">
+          <div class="solution-head">
+            <span class="sol-badge">💡 সমাধান</span>
+          </div>
+          <div class="sol-steps">
+            <div class="sol-step"><strong>দেওয়া আছে:</strong></div>
+            <div class="sol-step">অতিক্রান্ত দূরত্ব (নির্দিষ্ট দিকে) = ৪৮০ মিটার</div>
+            <div class="sol-step">সময় = ৪ মিনিট = (৪ × ৬০) সেকেন্ড = ২৪০ সেকেন্ড</div>
+            <div class="sol-step"><strong>আমরা জানি,</strong> বেগ = দূরত্ব ÷ সময়</div>
+            <div class="sol-step">∴ বেগ = ৪৮০ ÷ ২৪০ = ২ মিটার/সেকেন্ড</div>
+          </div>
+          <div class="sol-answer">
+            <strong>✅ উত্তর:</strong> সজীবের বেগ ২ মিটার/সেকেন্ড।
+          </div>
+        </div>
       </article>
-      <!-- ৩ নং প্রশ্ন -->
-      <article class="cq-box math-card" id="q-3" data-search="৩ একটি দূরপাল্লার বাস সোজা মহাসড়কে ৩ ঘণ্টায় ১৮০ কিলোমিটার পথ অতিক্রম করল। বাসটির বেগ কিলোমিটার/ঘণ্টা এককে কত?">
+      <!-- ৩ নং প্রশ্ন ও সমাধান -->
+      <article class="cq-box math-card" id="q-3">
         <div class="cq-header">
-          <div class="cq-title">৩ নং প্রশ্ন</div>
+          <div class="cq-title">
+            <span>৩ নং প্রশ্ন</span>
+            <span class="topic-tag">বেগ (কিমি/ঘণ্টা)</span>
+          </div>
           <span class="cq-counter-badge">প্রশ্ন ৩ / ১৫</span>
         </div>
         <p class="stem-desc">
           একটি দূরপাল্লার বাস সোজা মহাসড়কে ৩ ঘণ্টায় ১৮০ কিলোমিটার পথ অতিক্রম করল। বাসটির বেগ কিলোমিটার/ঘণ্টা এককে কত?
         </p>
+        <div class="solution-box">
+          <div class="solution-head">
+            <span class="sol-badge">💡 সমাধান</span>
+          </div>
+          <div class="sol-steps">
+            <div class="sol-step"><strong>দেওয়া আছে:</strong></div>
+            <div class="sol-step">অতিক্রান্ত দূরত্ব (সোজা পথে) = ১৮০ কিলোমিটার</div>
+            <div class="sol-step">সময় = ৩ ঘণ্টা</div>
+            <div class="sol-step"><strong>আমরা জানি,</strong> বেগ = দূরত্ব ÷ সময়</div>
+            <div class="sol-step">∴ বেগ = ১৮০ ÷ ৩ = ৬০ কিলোমিটার/ঘণ্টা</div>
+          </div>
+          <div class="sol-answer">
+            <strong>✅ উত্তর:</strong> বাসটির বেগ ৬০ কিলোমিটার/ঘণ্টা।
+          </div>
+        </div>
       </article>
-      <!-- ৪ নং প্রশ্ন -->
-      <article class="cq-box math-card" id="q-4" data-search="৪ একটি গাড়ি ২০ মিটার/সেকেন্ড সুষম বেগে চলছে। গাড়িটি ২৫ সেকেন্ডে কত দূরত্ব অতিক্রম করবে?">
+      <!-- ৪ নং প্রশ্ন ও সমাধান -->
+      <article class="cq-box math-card" id="q-4">
         <div class="cq-header">
-          <div class="cq-title">৪ নং প্রশ্ন</div>
+          <div class="cq-title">
+            <span>৪ নং প্রশ্ন</span>
+            <span class="topic-tag">দূরত্ব নির্ণয়</span>
+          </div>
           <span class="cq-counter-badge">প্রশ্ন ৪ / ১৫</span>
         </div>
         <p class="stem-desc">
           একটি গাড়ি ২০ মিটার/সেকেন্ড সুষম বেগে চলছে। গাড়িটি ২৫ সেকেন্ডে কত দূরত্ব অতিক্রম করবে?
         </p>
+        <div class="solution-box">
+          <div class="solution-head">
+            <span class="sol-badge">💡 সমাধান</span>
+          </div>
+          <div class="sol-steps">
+            <div class="sol-step"><strong>দেওয়া আছে:</strong></div>
+            <div class="sol-step">বেগ = ২০ মিটার/সেকেন্ড</div>
+            <div class="sol-step">সময় = ২৫ সেকেন্ড</div>
+            <div class="sol-step"><strong>আমরা জানি,</strong> দূরত্ব = বেগ × সময়</div>
+            <div class="sol-step">∴ দূরত্ব = ২০ × ২৫ = ৫০০ মিটার</div>
+          </div>
+          <div class="sol-answer">
+            <strong>✅ উত্তর:</strong> গাড়িটি ২৫ সেকেন্ডে ৫০০ মিটার দূরত্ব অতিক্রম করবে।
+          </div>
+        </div>
       </article>
-      <!-- ৫ নং প্রশ্ন -->
-      <article class="cq-box math-card" id="q-5" data-search="৫ একটি খেলনা গাড়ি মেঝে দিয়ে ২.৫ মিটার/সেকেন্ড বেগে গড়িয়ে দেওয়া হলো। ১২ সেকেন্ড পর গাড়িটি কত দূর গিয়ে পৌঁছাবে?">
+      <!-- ৫ নং প্রশ্ন ও সমাধান -->
+      <article class="cq-box math-card" id="q-5">
         <div class="cq-header">
-          <div class="cq-title">৫ নং প্রশ্ন</div>
+          <div class="cq-title">
+            <span>৫ নং প্রশ্ন</span>
+            <span class="topic-tag">দশমিক গুণ ও দূরত্ব</span>
+          </div>
           <span class="cq-counter-badge">প্রশ্ন ৫ / ১৫</span>
         </div>
         <p class="stem-desc">
           একটি খেলনা গাড়ি মেঝে দিয়ে ২.৫ মিটার/সেকেন্ড বেগে গড়িয়ে দেওয়া হলো। ১২ সেকেন্ড পর গাড়িটি কত দূর গিয়ে পৌঁছাবে?
         </p>
+        <div class="solution-box">
+          <div class="solution-head">
+            <span class="sol-badge">💡 সমাধান</span>
+          </div>
+          <div class="sol-steps">
+            <div class="sol-step"><strong>দেওয়া আছে:</strong></div>
+            <div class="sol-step">বেগ = ২.৫ মিটার/সেকেন্ড</div>
+            <div class="sol-step">সময় = ১২ সেকেন্ড</div>
+            <div class="sol-step"><strong>আমরা জানি,</strong> দূরত্ব = বেগ × সময়</div>
+            <div class="sol-step">∴ দূরত্ব = ২.৫ × ১২ = ৩০ মিটার</div>
+          </div>
+          <div class="sol-answer">
+            <strong>✅ উত্তর:</strong> ১২ সেকেন্ড পর গাড়িটি ৩০ মিটার দূরে গিয়ে পৌঁছাবে।
+          </div>
+        </div>
       </article>
-      <!-- ৬ নং প্রশ্ন -->
-      <article class="cq-box math-card" id="q-6" data-search="৬ একজন শিক্ষার্থী তার বাড়ি থেকে সোজা পূর্ব দিকে ৪০ মিটার যাওয়ার পর সেখান থেকে উল্টো ঘুরে পশ্চিম দিকে ১৫ মিটার ফিরে এল। শিক্ষার্থীর অতিক্রান্ত (ক) মোট দূরত্ব এবং (খ) সরণ কত?">
+      <!-- ৬ নং প্রশ্ন ও সমাধান -->
+      <article class="cq-box math-card" id="q-6">
         <div class="cq-header">
-          <div class="cq-title">৬ নং প্রশ্ন</div>
+          <div class="cq-title">
+            <span>৬ নং প্রশ্ন</span>
+            <span class="topic-tag">মোট দূরত্ব বনাম সরণ</span>
+          </div>
           <span class="cq-counter-badge">প্রশ্ন ৬ / ১৫</span>
         </div>
         <p class="stem-desc">
           একজন শিক্ষার্থী তার বাড়ি থেকে সোজা পূর্ব দিকে ৪০ মিটার যাওয়ার পর সেখান থেকে উল্টো ঘুরে পশ্চিম দিকে ১৫ মিটার ফিরে এল। শিক্ষার্থীর অতিক্রান্ত (ক) মোট দূরত্ব এবং (খ) সরণ কত?
         </p>
+        <div class="solution-box">
+          <div class="solution-head">
+            <span class="sol-badge">💡 সমাধান</span>
+          </div>
+          <div class="sol-steps">
+            <div class="sol-step"><strong>দেওয়া আছে:</strong></div>
+            <div class="sol-step">পূর্ব দিকে অতিক্রান্ত পথ = ৪০ মিটার এবং উল্টো পশ্চিম দিকে ফিরে আসা পথ = ১৫ মিটার</div>
+            <div class="sol-step"><strong>(ক) মোট দূরত্ব:</strong> যেহেতু মোট অতিক্রান্ত পথের দৈর্ঘ্যই দূরত্ব, তাই মোট দূরত্ব = ৪০ + ১৫ = ৫৫ মিটার</div>
+            <div class="sol-step"><strong>(খ) সরণ:</strong> শুরুর অবস্থান থেকে শেষ অবস্থানের সরাসরি দূরত্বই সরণ। পূর্ব দিকে ৪০ মিটার গিয়ে উল্টো দিকে ১৫ মিটার ফিরে আসায় সরণ = ৪০ − ১৫ = ২৫ মিটার (পূর্ব দিকে)</div>
+          </div>
+          <div class="sol-answer">
+            <strong>✅ উত্তর:</strong> (ক) মোট দূরত্ব ৫৫ মিটার এবং (খ) সরণ ২৫ মিটার (পূর্ব দিকে)।
+          </div>
+        </div>
       </article>
-      <!-- ৭ নং প্রশ্ন -->
-      <article class="cq-box math-card" id="q-7" data-search="৭ একটি ট্রেনের বেগ ১৫ মিটার/সেকেন্ড। ট্রেনটির ৪৫০ মিটার পথ অতিক্রম করতে কত সময় লাগবে?">
+      <!-- ৭ নং প্রশ্ন ও সমাধান -->
+      <article class="cq-box math-card" id="q-7">
         <div class="cq-header">
-          <div class="cq-title">৭ নং প্রশ্ন</div>
+          <div class="cq-title">
+            <span>৭ নং প্রশ্ন</span>
+            <span class="topic-tag">সময় নির্ণয়</span>
+          </div>
           <span class="cq-counter-badge">প্রশ্ন ৭ / ১৫</span>
         </div>
         <p class="stem-desc">
           একটি ট্রেনের বেগ ১৫ মিটার/সেকেন্ড। ট্রেনটির ৪৫০ মিটার পথ অতিক্রম করতে কত সময় লাগবে?
         </p>
+        <div class="solution-box">
+          <div class="solution-head">
+            <span class="sol-badge">💡 সমাধান</span>
+          </div>
+          <div class="sol-steps">
+            <div class="sol-step"><strong>দেওয়া আছে:</strong></div>
+            <div class="sol-step">বেগ = ১৫ মিটার/সেকেন্ড</div>
+            <div class="sol-step">অতিক্রান্ত দূরত্ব = ৪৫০ মিটার</div>
+            <div class="sol-step"><strong>আমরা জানি,</strong> সময় = দূরত্ব ÷ বেগ</div>
+            <div class="sol-step">∴ সময় = ৪৫০ ÷ ১৫ = ৩০ সেকেন্ড</div>
+          </div>
+          <div class="sol-answer">
+            <strong>✅ উত্তর:</strong> ট্রেনটির ৩০ সেকেন্ড সময় লাগবে।
+          </div>
+        </div>
       </article>
-      <!-- ৮ নং প্রশ্ন -->
-      <article class="cq-box math-card" id="q-8" data-search="৮ নাফিস ৫ মিটার/সেকেন্ড বেগে সাইকেল চালিয়ে বাড়ি থেকে ১ কিলোমিটার (১০০০ মিটার) দূরের বাজারে যেতে চায়। বাজারে পৌঁছাতে তার কত মিনিট সময় লাগবে?">
+      <!-- ৮ নং প্রশ্ন ও সমাধান -->
+      <article class="cq-box math-card" id="q-8">
         <div class="cq-header">
-          <div class="cq-title">৮ নং প্রশ্ন</div>
+          <div class="cq-title">
+            <span>৮ নং প্রশ্ন</span>
+            <span class="topic-tag">সময় (মিনিটে রূপান্তর)</span>
+          </div>
           <span class="cq-counter-badge">প্রশ্ন ৮ / ১৫</span>
         </div>
         <p class="stem-desc">
           নাফিস ৫ মিটার/সেকেন্ড বেগে সাইকেল চালিয়ে বাড়ি থেকে ১ কিলোমিটার (১০০০ মিটার) দূরের বাজারে যেতে চায়। বাজারে পৌঁছাতে তার কত মিনিট সময় লাগবে?
         </p>
+        <div class="solution-box">
+          <div class="solution-head">
+            <span class="sol-badge">💡 সমাধান</span>
+          </div>
+          <div class="sol-steps">
+            <div class="sol-step"><strong>দেওয়া আছে:</strong></div>
+            <div class="sol-step">বেগ = ৫ মিটার/সেকেন্ড</div>
+            <div class="sol-step">দূরত্ব = ১ কিলোমিটার = ১০০০ মিটার</div>
+            <div class="sol-step"><strong>আমরা জানি,</strong> সময় = দূরত্ব ÷ বেগ</div>
+            <div class="sol-step">∴ সময় = ১০০০ ÷ ৫ = ২০০ সেকেন্ড</div>
+            <div class="sol-step"><strong>মিনিটে রূপান্তর (১ মিনিট = ৬০ সেকেন্ড):</strong> ২০০ ÷ ৬০ = ৩ মিনিট ২০ সেকেন্ড (অথবা ৩.৩৩ মিনিট প্রায়)</div>
+          </div>
+          <div class="sol-answer">
+            <strong>✅ উত্তর:</strong> বাজারে পৌঁছাতে তার ৩ মিনিট ২০ সেকেন্ড (বা ৩.৩৩ মিনিট প্রায়) সময় লাগবে।
+          </div>
+        </div>
       </article>
-      <!-- ৯ নং প্রশ্ন -->
-      <article class="cq-box math-card" id="q-9" data-search="৯ একটি স্থির মোটরসাইকেল চলা শুরু করে ৬ সেকেন্ড পর তার বেগ বেড়ে ১৮ মিটার/সেকেন্ড হলো। মোটরসাইকেলটির ত্বরণ কত?">
+      <!-- ৯ নং প্রশ্ন ও সমাধান -->
+      <article class="cq-box math-card" id="q-9">
         <div class="cq-header">
-          <div class="cq-title">৯ নং প্রশ্ন</div>
+          <div class="cq-title">
+            <span>৯ নং প্রশ্ন</span>
+            <span class="topic-tag">ত্বরণ নির্ণয় (স্থির অবস্থান থেকে)</span>
+          </div>
           <span class="cq-counter-badge">প্রশ্ন ৯ / ১৫</span>
         </div>
         <p class="stem-desc">
           একটি স্থির মোটরসাইকেল চলা শুরু করে ৬ সেকেন্ড পর তার বেগ বেড়ে ১৮ মিটার/সেকেন্ড হলো। মোটরসাইকেলটির ত্বরণ কত?
         </p>
+        <div class="solution-box">
+          <div class="solution-head">
+            <span class="sol-badge">💡 সমাধান</span>
+          </div>
+          <div class="sol-steps">
+            <div class="sol-step"><strong>দেওয়া আছে:</strong></div>
+            <div class="sol-step">শুরুর বেগ = ০ মিটার/সেকেন্ড (যেহেতু স্থির অবস্থা থেকে শুরু হয়েছে)</div>
+            <div class="sol-step">শেষ বেগ = ১৮ মিটার/সেকেন্ড এবং সময় = ৬ সেকেন্ড</div>
+            <div class="sol-step">সুতরাং, মোট বেগ বৃদ্ধি = ১৮ − ০ = ১৮ মিটার/সেকেন্ড</div>
+            <div class="sol-step"><strong>আমরা জানি,</strong> ত্বরণ = বেগ বৃদ্ধি ÷ সময়</div>
+            <div class="sol-step">∴ ত্বরণ = ১৮ ÷ ৬ = ৩ মিটার/সেকেন্ড²</div>
+          </div>
+          <div class="sol-answer">
+            <strong>✅ উত্তর:</strong> মোটরসাইকেলটির ত্বরণ ৩ মিটার/সেকেন্ড²।
+          </div>
+        </div>
       </article>
-      <!-- ১০ নং প্রশ্ন -->
-      <article class="cq-box math-card" id="q-10" data-search="১০ একটি গাড়ি ১০ মিটার/সেকেন্ড বেগে চলছিল। চালক এক্সিলারেটর চাপায় ৫ সেকেন্ড পর বেগ বেড়ে ২৫ মিটার/সেকেন্ড হলো। গাড়িটির ত্বরণ নির্ণয় করো।">
+      <!-- ১০ নং প্রশ্ন ও সমাধান -->
+      <article class="cq-box math-card" id="q-10">
         <div class="cq-header">
-          <div class="cq-title">১০ নং প্রশ্ন</div>
+          <div class="cq-title">
+            <span>১০ নং প্রশ্ন</span>
+            <span class="topic-tag">ত্বরণ নির্ণয়</span>
+          </div>
           <span class="cq-counter-badge">প্রশ্ন ১০ / ১৫</span>
         </div>
         <p class="stem-desc">
           একটি গাড়ি ১০ মিটার/সেকেন্ড বেগে চলছিল। চালক এক্সিলারেটর চাপায় ৫ সেকেন্ড পর বেগ বেড়ে ২৫ মিটার/সেকেন্ড হলো। গাড়িটির ত্বরণ নির্ণয় করো।
         </p>
+        <div class="solution-box">
+          <div class="solution-head">
+            <span class="sol-badge">💡 সমাধান</span>
+          </div>
+          <div class="sol-steps">
+            <div class="sol-step"><strong>দেওয়া আছে:</strong></div>
+            <div class="sol-step">শুরুর বেগ = ১০ মিটার/সেকেন্ড</div>
+            <div class="sol-step">শেষ বেগ = ২৫ মিটার/সেকেন্ড এবং সময় = ৫ সেকেন্ড</div>
+            <div class="sol-step">সুতরাং, মোট বেগ বৃদ্ধি = ২৫ − ১০ = ১৫ মিটার/সেকেন্ড</div>
+            <div class="sol-step"><strong>আমরা জানি,</strong> ত্বরণ = বেগ বৃদ্ধি ÷ সময়</div>
+            <div class="sol-step">∴ ত্বরণ = ১৫ ÷ ৫ = ৩ মিটার/সেকেন্ড²</div>
+          </div>
+          <div class="sol-answer">
+            <strong>✅ উত্তর:</strong> গাড়িটির ত্বরণ ৩ মিটার/সেকেন্ড²।
+          </div>
+        </div>
       </article>
-      <!-- ১১ নং প্রশ্ন -->
-      <article class="cq-box math-card" id="q-11" data-search="১১ একটি সাইকেলের বেগ প্রতি সেকেন্ডে ২ মিটার/সেকেন্ড হারে বৃদ্ধি পায়। (ক) সাইকেলটির ত্বরণ কত? (খ) ৪ সেকেন্ড পর সাইকেলটির বেগ কত বৃদ্ধি পাবে?">
+      <!-- ১১ নং প্রশ্ন ও সমাধান -->
+      <article class="cq-box math-card" id="q-11">
         <div class="cq-header">
-          <div class="cq-title">১১ নং প্রশ্ন</div>
+          <div class="cq-title">
+            <span>১১ নং প্রশ্ন</span>
+            <span class="topic-tag">ত্বরণের ধারণা ও বেগ বৃদ্ধি</span>
+          </div>
           <span class="cq-counter-badge">প্রশ্ন ১১ / ১৫</span>
         </div>
         <p class="stem-desc">
           একটি সাইকেলের বেগ প্রতি সেকেন্ডে ২ মিটার/সেকেন্ড হারে বৃদ্ধি পায়। (ক) সাইকেলটির ত্বরণ কত? (খ) ৪ সেকেন্ড পর সাইকেলটির বেগ কত বৃদ্ধি পাবে?
         </p>
+        <div class="solution-box">
+          <div class="solution-head">
+            <span class="sol-badge">💡 সমাধান</span>
+          </div>
+          <div class="sol-steps">
+            <div class="sol-step"><strong>(ক) ত্বরণ:</strong> প্রতি সেকেন্ডে বেগ বৃদ্ধির হারকেই ত্বরণ বলে। যেহেতু প্রতি সেকেন্ডে বেগ ২ মিটার/সেকেন্ড হারে বাড়ে, তাই সাইকেলটির ত্বরণ = ২ মিটার/সেকেন্ড²।</div>
+            <div class="sol-step"><strong>(খ) ৪ সেকেন্ড পর বেগ বৃদ্ধি:</strong></div>
+            <div class="sol-step">১ সেকেন্ডে বেগ বৃদ্ধি পায় = ২ মিটার/সেকেন্ড</div>
+            <div class="sol-step">∴ ৪ সেকেন্ডে বেগ বৃদ্ধি পাবে = (২ × ৪) = ৮ মিটার/সেকেন্ড</div>
+          </div>
+          <div class="sol-answer">
+            <strong>✅ উত্তর:</strong> (ক) সাইকেলটির ত্বরণ ২ মিটার/সেকেন্ড² এবং (খ) ৪ সেকেন্ড পর বেগ বৃদ্ধি পাবে ৮ মিটার/সেকেন্ড।
+          </div>
+        </div>
       </article>
-      <!-- ১২ নং প্রশ্ন -->
-      <article class="cq-box math-card" id="q-12" data-search="১২ ৩০ মিটার/সেকেন্ড বেগে চলন্ত একটি বাসের চালক ব্রেক চেপে ৬ সেকেন্ডে বাসটিকে সম্পূর্ণ থামিয়ে দিলেন। বাসটির প্রতি সেকেন্ডে বেগ হ্রাসের হার কত?">
+      <!-- ১২ নং প্রশ্ন ও সমাধান -->
+      <article class="cq-box math-card" id="q-12">
         <div class="cq-header">
-          <div class="cq-title">১২ নং প্রশ্ন</div>
+          <div class="cq-title">
+            <span>১২ নং প্রশ্ন</span>
+            <span class="topic-tag">বেগ হ্রাসের হার</span>
+          </div>
           <span class="cq-counter-badge">প্রশ্ন ১২ / ১৫</span>
         </div>
         <p class="stem-desc">
           ৩০ মিটার/সেকেন্ড বেগে চলন্ত একটি বাসের চালক ব্রেক চেপে ৬ সেকেন্ডে বাসটিকে সম্পূর্ণ থামিয়ে দিলেন। বাসটির প্রতি সেকেন্ডে বেগ হ্রাসের হার কত?
         </p>
+        <div class="solution-box">
+          <div class="solution-head">
+            <span class="sol-badge">💡 সমাধান</span>
+          </div>
+          <div class="sol-steps">
+            <div class="sol-step"><strong>দেওয়া আছে:</strong></div>
+            <div class="sol-step">শুরুর বেগ = ৩০ মিটার/সেকেন্ড</div>
+            <div class="sol-step">শেষ বেগ = ০ মিটার/সেকেন্ড (যেহেতু বাসটি সম্পূর্ণ থেমে গেছে)</div>
+            <div class="sol-step">সময় = ৬ সেকেন্ড</div>
+            <div class="sol-step">সুতরাং, মোট বেগ হ্রাস = ৩০ − ০ = ৩০ মিটার/সেকেন্ড</div>
+            <div class="sol-step"><strong>আমরা জানি,</strong> প্রতি সেকেন্ডে বেগ হ্রাসের হার = মোট বেগ হ্রাস ÷ সময়</div>
+            <div class="sol-step">∴ বেগ হ্রাসের হার = ৩০ ÷ ৬ = ৫ মিটার/সেকেন্ড²</div>
+          </div>
+          <div class="sol-answer">
+            <strong>✅ উত্তর:</strong> বাসটির প্রতি সেকেন্ডে বেগ হ্রাসের হার ৫ মিটার/সেকেন্ড²।
+          </div>
+        </div>
       </article>
-      <!-- ১৩ নং প্রশ্ন -->
-      <article class="cq-box math-card" id="q-13" data-search="১৩ একটি ট্রেনের বেগ ২০ মিটার/সেকেন্ড থেকে ব্রেক করার কারণে ৪ সেকেন্ডে কমে গিয়ে ৮ মিটার/সেকেন্ডে নেমে এলো। ট্রেনটির বেগ হ্রাসের হার নির্ণয় করো।">
+      <!-- ১৩ নং প্রশ্ন ও সমাধান -->
+      <article class="cq-box math-card" id="q-13">
         <div class="cq-header">
-          <div class="cq-title">১৩ নং প্রশ্ন</div>
+          <div class="cq-title">
+            <span>১৩ নং প্রশ্ন</span>
+            <span class="topic-tag">বেগ হ্রাসের হার</span>
+          </div>
           <span class="cq-counter-badge">প্রশ্ন ১৩ / ১৫</span>
         </div>
         <p class="stem-desc">
           একটি ট্রেনের বেগ ২০ মিটার/সেকেন্ড থেকে ব্রেক করার কারণে ৪ সেকেন্ডে কমে গিয়ে ৮ মিটার/সেকেন্ডে নেমে এলো। ট্রেনটির বেগ হ্রাসের হার নির্ণয় করো।
         </p>
+        <div class="solution-box">
+          <div class="solution-head">
+            <span class="sol-badge">💡 সমাধান</span>
+          </div>
+          <div class="sol-steps">
+            <div class="sol-step"><strong>দেওয়া আছে:</strong></div>
+            <div class="sol-step">শুরুর বেগ = ২০ মিটার/সেকেন্ড</div>
+            <div class="sol-step">শেষ বেগ = ৮ মিটার/সেকেন্ড এবং সময় = ৪ সেকেন্ড</div>
+            <div class="sol-step">সুতরাং, মোট বেগ হ্রাস = ২০ − ৮ = ১২ মিটার/সেকেন্ড</div>
+            <div class="sol-step"><strong>আমরা জানি,</strong> বেগ হ্রাসের হার = মোট বেগ হ্রাস ÷ সময়</div>
+            <div class="sol-step">∴ বেগ হ্রাসের হার = ১২ ÷ ৪ = ৩ মিটার/সেকেন্ড²</div>
+          </div>
+          <div class="sol-answer">
+            <strong>✅ উত্তর:</strong> ট্রেনটির বেগ হ্রাসের হার ৩ মিটার/সেকেন্ড²।
+          </div>
+        </div>
       </article>
-      <!-- ১৪ নং প্রশ্ন -->
-      <article class="cq-box math-card" id="q-14" data-search="১৪ একটি গাড়ি প্রথম ২ ঘণ্টায় ৬০ কিমি এবং পরবর্তী ৩ ঘণ্টায় ৯০ কিমি পথ অতিক্রম করল। সম্পূর্ণ যাত্রায় গাড়িটির গড় দ্রুতি কত ছিল?">
+      <!-- ১৪ নং প্রশ্ন ও সমাধান -->
+      <article class="cq-box math-card" id="q-14">
         <div class="cq-header">
-          <div class="cq-title">১৪ নং প্রশ্ন</div>
+          <div class="cq-title">
+            <span>১৪ নং প্রশ্ন</span>
+            <span class="topic-tag">গড় দ্রুতি নির্ণয়</span>
+          </div>
           <span class="cq-counter-badge">প্রশ্ন ১৪ / ১৫</span>
         </div>
         <p class="stem-desc">
           একটি গাড়ি প্রথম ২ ঘণ্টায় ৬০ কিমি এবং পরবর্তী ৩ ঘণ্টায় ৯০ কিমি পথ অতিক্রম করল। সম্পূর্ণ যাত্রায় গাড়িটির গড় দ্রুতি কত ছিল?
         </p>
+        <div class="solution-box">
+          <div class="solution-head">
+            <span class="sol-badge">💡 সমাধান</span>
+          </div>
+          <div class="sol-steps">
+            <div class="sol-step"><strong>দেওয়া আছে:</strong></div>
+            <div class="sol-step">মোট অতিক্রান্ত দূরত্ব = ৬০ + ৯০ = ১৫০ কিমি</div>
+            <div class="sol-step">মোট সময় = ২ + ৩ = ৫ ঘণ্টা</div>
+            <div class="sol-step"><strong>আমরা জানি,</strong> গড় দ্রুতি = মোট অতিক্রান্ত দূরত্ব ÷ মোট সময়</div>
+            <div class="sol-step">∴ গড় দ্রুতি = ১৫০ ÷ ৫ = ৩০ কিমি/ঘণ্টা</div>
+          </div>
+          <div class="sol-answer">
+            <strong>✅ উত্তর:</strong> সম্পূর্ণ যাত্রায় গাড়িটির গড় দ্রুতি ছিল ৩০ কিমি/ঘণ্টা।
+          </div>
+        </div>
       </article>
-      <!-- ১৫ নং প্রশ্ন -->
-      <article class="cq-box math-card" id="q-15" data-search="১৫ ১০০ মিটার পরিধির একটি বৃত্তাকার খেলার মাঠের চারপাশ দিয়ে একজন বালক দৌড়ে ২০ সেকেন্ডে ঠিক আগের জায়গায় ফিরে এলো। (ক) বালকটির অতিক্রান্ত দূরত্ব কত? (খ) বালকটির সরণ কত? (গ) বালকটির গড় বেগ কত?">
+      <!-- ১৫ নং প্রশ্ন ও সমাধান -->
+      <article class="cq-box math-card" id="q-15">
         <div class="cq-header">
-          <div class="cq-title">১৫ নং প্রশ্ন</div>
+          <div class="cq-title">
+            <span>১৫ নং প্রশ্ন</span>
+            <span class="topic-tag">বৃত্তাকার পথে দূরত্ব, সরণ ও গড় বেগ</span>
+          </div>
           <span class="cq-counter-badge">প্রশ্ন ১৫ / ১৫</span>
         </div>
         <p class="stem-desc">
           ১০০ মিটার পরিধির একটি বৃত্তাকার খেলার মাঠের চারপাশ দিয়ে একজন বালক দৌড়ে ২০ সেকেন্ডে ঠিক আগের জায়গায় ফিরে এলো। (ক) বালকটির অতিক্রান্ত দূরত্ব কত? (খ) বালকটির সরণ কত? (গ) বালকটির গড় বেগ কত?
         </p>
+        <div class="solution-box">
+          <div class="solution-head">
+            <span class="sol-badge">💡 সমাধান</span>
+          </div>
+          <div class="sol-steps">
+            <div class="sol-step"><strong>দেওয়া আছে:</strong> বৃত্তাকার মাঠের পরিধি = ১০০ মিটার এবং মোট সময় = ২০ সেকেন্ড</div>
+            <div class="sol-step"><strong>(ক) অতিক্রান্ত দূরত্ব:</strong> যেহেতু বালকটি পুরো মাঠের চারপাশ দিয়ে একবার ঘুরে এসেছে, তাই তার মোট অতিক্রান্ত দূরত্ব = মাঠের পরিধি = ১০০ মিটার</div>
+            <div class="sol-step"><strong>(খ) সরণ:</strong> যেহেতু বালকটি দৌড়ে ঠিক শুরুর জায়গায় ফিরে এসেছে, তাই শুরু ও শেষ অবস্থানের মধ্যবর্তী সরাসরি দূরত্ব অর্থাৎ সরণ = ০ মিটার</div>
+            <div class="sol-step"><strong>(গ) গড় বেগ:</strong> আমরা জানি, গড় বেগ = সরণ ÷ সময় = ০ ÷ ২০ = ০ মিটার/সেকেন্ড</div>
+          </div>
+          <div class="sol-answer">
+            <strong>✅ উত্তর:</strong> (ক) দূরত্ব ১০০ মিটার, (খ) সরণ ০ মিটার এবং (গ) গড় বেগ ০ মিটার/সেকেন্ড।
+          </div>
+        </div>
       </article>
 
     </section>
